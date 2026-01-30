@@ -1,25 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Plus,
-  Files,
   MessageSquare,
-  Send,
-  FileText,
   Trash2,
-  Loader2,
-  UploadCloud,
+  Plus,
+  ArrowLeft,
+  ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Edit3,
-  Sparkles,
-  Zap,
-  LayoutGrid,
+  FileText,
+  Send,
   Search,
-  BookOpen
+  MoreHorizontal,
+  Zap,
+  Loader2,
+  Edit2,
+  UploadCloud,
+  ShieldCheck,
+  BarChart3
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// --- Custom Safe Markdown Formatter ---
+// --- Safe Markdown ---
 const SafeMarkdown = ({ children, className }) => {
   if (!children || typeof children !== 'string') return null;
   const paragraphs = children.split('\n\n');
@@ -28,7 +29,6 @@ const SafeMarkdown = ({ children, className }) => {
       {paragraphs.map((p, i) => {
         if (p.startsWith('### ')) return <h4 key={i} className="md-h4">{p.replace('### ', '')}</h4>;
         if (p.startsWith('## ')) return <h3 key={i} className="md-h3">{p.replace('## ', '')}</h3>;
-
         if (p.includes('\n* ') || p.startsWith('* ')) {
           const items = p.trim().split('\n* ').map(item => item.replace('* ', '').trim()).filter(Boolean);
           return (
@@ -53,77 +53,34 @@ const renderBold = (text) => {
   });
 };
 
-// --- Magical Sphere Empty State ---
-const MagicalSphere = ({ onPromptClick }) => {
-  const ideas = [
-    { text: "Summarize my recent research papers", icon: <Zap size={14} /> },
-    { text: "What are the key findings about Attention?", icon: <Search size={14} /> },
-    { text: "Compare the usage of ChatGPT in research", icon: <LayoutGrid size={14} /> },
-    { text: "Draft an executive summary of uploaded files", icon: <BookOpen size={14} /> }
-  ];
+/* --- Fluid Sphere Component --- */
+const FluidSphere = ({ size = 'large' }) => (
+  <div className={`fluid-sphere-container ${size}`}>
+    <div className="fluid-sphere"></div>
+  </div>
+);
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="empty-state-container"
-    >
-      <div className="magical-sphere-wrapper">
-        <div className="sphere-glow"></div>
-        <div className="sphere-core"></div>
+/* --- Input Component --- */
+const NexInput = ({ value, onChange, onSend, isThinking }) => (
+  <div className="input-stage-wrapper">
+    <div className="input-stage">
+      <div className="nex-input-container">
+        <textarea
+          placeholder="Ask MADdy anything..."
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), onSend())}
+        />
+        <div className="nex-input-actions">
+          <button className="input-btn send-btn-nexus" onClick={onSend} disabled={isThinking}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
       </div>
-
-      <motion.h2
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.3 }}
-        style={{ fontWeight: 800, fontSize: '2rem', marginBottom: '8px' }}
-      >
-        How can I help you today?
-      </motion.h2>
-      <p style={{ color: '#9ca3af', marginBottom: '32px' }}>Start a conversation to unlock your knowledge base.</p>
-
-      <div className="idea-grid">
-        {ideas.map((idea, idx) => (
-          <motion.div
-            key={idx}
-            className="idea-card"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => onPromptClick(idea.text)}
-          >
-            <div style={{ color: '#00f2ff', marginBottom: '8px' }}>{idea.icon}</div>
-            <div style={{ fontSize: '0.9rem', fontWeight: 500 }}>{idea.text}</div>
-          </motion.div>
-        ))}
-      </div>
-    </motion.div>
-  );
-};
-
-// --- Typewriter Component ---
-const Typewriter = ({ text }) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const words = text.split(" ");
-  const indexRef = useRef(0);
-
-  useEffect(() => {
-    setDisplayedText("");
-    indexRef.current = 0;
-    if (!text) return;
-    const interval = setInterval(() => {
-      if (indexRef.current < words.length) {
-        setDisplayedText((prev) => prev + (prev ? " " : "") + words[indexRef.current]);
-        indexRef.current++;
-      } else {
-        clearInterval(interval);
-      }
-    }, 25);
-    return () => clearInterval(interval);
-  }, [text]);
-
-  return <SafeMarkdown className="markdown-content">{displayedText || ""}</SafeMarkdown>;
-};
+    </div>
+    <div className="nex-footer">Powered by MAD RAG engine</div>
+  </div>
+);
 
 export default function App() {
   const [sessions, setSessions] = useState([]);
@@ -131,19 +88,25 @@ export default function App() {
   const [messages, setMessages] = useState([]);
   const [documents, setDocuments] = useState([]);
   const [inputValue, setInputValue] = useState('');
+  const [generatingStatus, setGeneratingStatus] = useState('');
+  const [isTyping, setIsTyping] = useState(false);
+  const [isHistSidebarOpen, setIsHistSidebarOpen] = useState(true);
+  const [isAssetSidebarOpen, setIsAssetSidebarOpen] = useState(true);
+  const [activeNav, setActiveNav] = useState('chat');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [editingSessionId, setEditingSessionId] = useState(null);
+  const [editName, setEditName] = useState('');
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [isThinking, setIsThinking] = useState(false);
-  const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(true);
-  const [isRightSidebarOpen, setIsRightSidebarOpen] = useState(true);
-  const [streamingText, setStreamingText] = useState("");
-  const [deletingSessionId, setDeletingSessionId] = useState(null);
+  const [theme, setTheme] = useState('dark'); // 'dark' or 'light'
+  const [isThemeTransitioning, setIsThemeTransitioning] = useState(false);
+  const [rippleOrigin, setRippleOrigin] = useState({ x: 0, y: 0 });
 
   const messagesEndRef = useRef(null);
   const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
 
-  useEffect(() => { scrollToBottom(); }, [messages, streamingText, isThinking]);
+  useEffect(() => { scrollToBottom(); }, [messages, isTyping]);
 
-  // --- API Integrations ---
+  // --- API Handlers ---
   const fetchSessions = async () => {
     const res = await fetch('/api/v1/chat/sessions');
     const data = await res.json();
@@ -161,18 +124,7 @@ export default function App() {
     const data = await res.json();
     setCurrentSessionId(data.session_id);
     setMessages([]);
-    setStreamingText("");
     fetchSessions();
-  };
-
-  const deleteSession = async (sessionId) => {
-    await fetch(`/api/v1/chat/session/${sessionId}`, { method: 'DELETE' });
-    const remaining = sessions.filter(s => s.session_id !== sessionId);
-    setSessions(remaining);
-    if (currentSessionId === sessionId) {
-      if (remaining.length > 0) switchSession(remaining[0].session_id);
-      else { setCurrentSessionId(null); setMessages([]); }
-    }
   };
 
   const switchSession = async (sessionId) => {
@@ -181,219 +133,435 @@ export default function App() {
     const res = await fetch(`/api/v1/chat/history/${sessionId}`);
     const data = await res.json();
     setMessages(data.messages || []);
-    setStreamingText("");
   };
 
-  const deleteDocument = async (docId) => {
-    await fetch(`/api/v1/upload/documents/${docId}`, { method: 'DELETE' });
-    fetchDocuments();
+  const deleteSession = async (sessionId) => {
+    await fetch(`/api/v1/chat/session/${sessionId}`, { method: 'DELETE' });
+    fetchSessions();
+    if (currentSessionId === sessionId) {
+      setCurrentSessionId(null);
+      setMessages([]);
+    }
+  };
+
+  const renameSession = async (sessionId) => {
+    if (!editName.trim()) {
+      setEditingSessionId(null);
+      return;
+    }
+    // We'll use the existing /session endpoint if it supports PUT or PATCH,
+    // but typically we might need a dedicated endpoint.
+    // For now, let's simulate or use the session update if available.
+    await fetch(`/api/v1/chat/session/${sessionId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: editName })
+    });
+    setEditingSessionId(null);
+    setEditName('');
+    fetchSessions();
   };
 
   const handleSendMessage = async (customText = null) => {
-    const text = customText || inputValue;
-    if (!text.trim() || isThinking) return;
+    const input = (customText || inputValue).trim();
+    if (!input || isTyping) return;
 
-    if (!currentSessionId) {
+    let activeSessionId = currentSessionId;
+    if (!activeSessionId) {
       const res = await fetch('/api/v1/chat/session', { method: 'POST' });
       const data = await res.json();
-      setCurrentSessionId(data.session_id);
+      activeSessionId = data.session_id;
+      setCurrentSessionId(activeSessionId);
     }
 
-    setMessages(prev => [...prev, { role: 'user', content: text }]);
+    setMessages(prev => [...prev, { role: 'user', content: input }]);
     setInputValue('');
-    setIsThinking(true);
-    setStreamingText("");
+    setIsTyping(true);
 
-    const response = await fetch('/api/v1/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: text, session_id: currentSessionId || undefined })
-    });
+    // Simulation of retrieval stages
+    setGeneratingStatus('Thinking...');
+    await new Promise(r => setTimeout(r, 600));
+    setGeneratingStatus('Searching knowledge base...');
+    await new Promise(r => setTimeout(r, 800));
+    setGeneratingStatus('Synthesizing answer...');
 
-    const data = await response.json();
-    if (response.ok) {
-      setStreamingText(data.answer);
-      setTimeout(() => {
-        setMessages(prev => [...prev, { role: 'assistant', content: data.answer, sources: data.sources }]);
-        setStreamingText("");
-        setIsThinking(false);
-        fetchSessions();
-      }, (data.answer.split(" ").length * 30) + 1000);
-    } else {
-      setMessages(prev => [...prev, { role: 'assistant', content: "Error communication with MADdy." }]);
-      setIsThinking(false);
+    try {
+      const res = await fetch('/api/v1/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: input,
+          session_id: activeSessionId,
+          namespace: 'default'
+        })
+      });
+      const data = await res.json();
+
+      // Word-by-word streaming effect
+      let currentText = '';
+      const words = data.answer.split(' ');
+      const newAssistantMsg = { role: 'assistant', content: '', sources: data.sources };
+
+      setMessages(prev => [...prev, newAssistantMsg]);
+
+      for (let i = 0; i < words.length; i++) {
+        currentText += (i === 0 ? '' : ' ') + words[i];
+        setMessages(prev => {
+          const updated = [...prev];
+          updated[updated.length - 1] = { ...newAssistantMsg, content: currentText };
+          return updated;
+        });
+        await new Promise(r => setTimeout(r, 30 + Math.random() * 40));
+      }
+
+      setGeneratingStatus('');
+      if (!activeSessionId) setCurrentSessionId(data.session_id);
+    } catch (err) {
+      console.error(err);
+      setGeneratingStatus('Error occurred.');
+    } finally {
+      setIsTyping(false);
+      setTimeout(() => setGeneratingStatus(''), 2000);
     }
+    fetchSessions();
+  };
+
+  const toggleTheme = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setRippleOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+    setIsThemeTransitioning(true);
+
+    setTimeout(() => {
+      setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+      setTimeout(() => setIsThemeTransitioning(false), 800);
+    }, 400);
+  };
+
+  const removeDocument = async (docId) => {
+    await fetch(`/api/v1/upload/documents/${docId}`, { method: 'DELETE' });
+    fetchDocuments();
   };
 
   const handleFileUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
     setUploadProgress(10);
     const formData = new FormData();
     formData.append('file', file);
-    setUploadProgress(40);
+
+    setUploadProgress(30);
     try {
-      await fetch('/api/v1/upload', { method: 'POST', body: formData });
-      setUploadProgress(100);
-      setTimeout(() => { setUploadProgress(0); fetchDocuments(); }, 1000);
-    } catch { setUploadProgress(0); }
+      const response = await fetch('/api/v1/upload', {
+        method: 'POST',
+        body: formData
+      });
+
+      if (response.ok) {
+        setUploadProgress(100);
+        setTimeout(() => {
+          setUploadProgress(0);
+          fetchDocuments();
+        }, 800);
+      } else {
+        setUploadProgress(0);
+      }
+    } catch (err) {
+      setUploadProgress(0);
+    }
   };
 
-  useEffect(() => {
-    fetchSessions();
-    fetchDocuments();
-  }, []);
+  useEffect(() => { fetchSessions(); fetchDocuments(); }, []);
+
+  // Filtered Sessions
+  const filteredSessions = sessions.filter(s =>
+    (s.last_message || "New Chat").toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
-    <div className="app-container aura-theme">
+    <div className={`app-container nex-theme ${theme}`}>
 
-      {/* --- LEFT SIDEBAR: History --- */}
-      <aside className={`aura-panel sidebar history-sidebar ${!isLeftSidebarOpen ? 'redacted' : ''}`}>
-        <div className="sidebar-header">
-          <div className="logo-section" style={{ cursor: 'pointer' }} onClick={() => setIsLeftSidebarOpen(!isLeftSidebarOpen)}>
-            <Sparkles style={{ color: '#00f2ff' }} />
-            <span style={{ fontWeight: 800, fontSize: '1.2rem' }}>Maddy</span>
-          </div>
-          <button className="redacted-toggle" onClick={() => setIsLeftSidebarOpen(!isLeftSidebarOpen)}>
-            {isLeftSidebarOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
-          </button>
-        </div>
+      {/* Ripple Animation Element */}
+      {isThemeTransitioning && (
+        <div
+          className="theme-ripple-canvas"
+          style={{
+            left: rippleOrigin.x,
+            top: rippleOrigin.y,
+            backgroundColor: theme === 'dark' ? '#f8fafc' : '#06080c'
+          }}
+        />
+      )}
 
-        <div className="sidebar-action">
-          <button className="aura-btn primary-btn" onClick={createNewChat} style={{ width: '100%', justifyContent: isLeftSidebarOpen ? 'center' : 'center' }}>
-            <Plus size={18} />
-            {isLeftSidebarOpen && <span>New Thread</span>}
-          </button>
-        </div>
-
-        <div className="nav-section scroll-nice">
-          {isLeftSidebarOpen && <div className="section-title">Recent Chats</div>}
-          {sessions.map(s => (
-            <div
-              key={s.session_id}
-              className={`thread-item ${currentSessionId === s.session_id ? 'active' : ''}`}
-              onClick={() => switchSession(s.session_id)}
+      {/* 1. ICON STRIP */}
+      <aside className="icon-sidebar">
+        <AnimatePresence>
+          {messages.length > 0 && (
+            <motion.div
+              className="mini-logo-container"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              transition={{
+                duration: 0.6,
+                ease: [0.16, 1, 0.3, 1]
+              }}
             >
-              <MessageSquare size={16} className="thread-icon" />
-              {isLeftSidebarOpen && <span className="thread-label">{s.last_message || "New Conversation"}</span>}
-              {isLeftSidebarOpen && currentSessionId === s.session_id && (
-                <Trash2 size={12} style={{ opacity: 0.5 }} onClick={(e) => { e.stopPropagation(); deleteSession(s.session_id); }} />
-              )}
-            </div>
-          ))}
-          {sessions.length > 0 && isLeftSidebarOpen && (
-            <div style={{ marginTop: 'auto', padding: '20px 0' }}>
-              <button className="aura-btn" style={{ width: '100%', fontSize: '12px' }} onClick={() => sessions.forEach(s => deleteSession(s.session_id))}>
-                <Trash2 size={14} color="#ef4444" />
-                <span>Clear All History</span>
-              </button>
-            </div>
+              <FluidSphere size="mini" />
+            </motion.div>
           )}
+        </AnimatePresence>
+      </aside>
+
+      {/* 2. HISTORY SIDEBAR */}
+      <aside className={`content-sidebar ${!isHistSidebarOpen ? 'redacted' : ''}`}>
+        <div className="panel-header">
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+            <button className="new-chat-btn" onClick={createNewChat} style={{ flex: 1 }}>
+              <Plus size={18} />
+              <span>New Thread</span>
+            </button>
+            <button className="input-btn" onClick={() => setIsHistSidebarOpen(false)}>
+              <ChevronLeft size={16} />
+            </button>
+          </div>
+          <div className="search-box">
+            <Search size={16} color="#4b5563" />
+            <input
+              type="text"
+              placeholder="Search history"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="scroll-area scroll-nice">
+          <div className="history-group-title">History</div>
+          {filteredSessions.map((s, idx) => {
+            const isActive = currentSessionId === s.session_id || (currentSessionId === null && idx === 0 && sessions.length > 0);
+            return (
+              <div
+                key={s.session_id}
+                className={`history-item ${currentSessionId === s.session_id ? 'active' : ''}`}
+                onClick={() => switchSession(s.session_id)}
+              >
+                <div className="history-item-top">
+                  <MessageSquare size={16} color="#00b4ff" />
+                  {editingSessionId === s.session_id ? (
+                    <input
+                      autoFocus
+                      className="rename-input"
+                      value={editName}
+                      onChange={(e) => setEditName(e.target.value)}
+                      onBlur={() => renameSession(s.session_id)}
+                      onKeyDown={(e) => e.key === 'Enter' && renameSession(s.session_id)}
+                      onClick={(e) => e.stopPropagation()}
+                    />
+                  ) : (
+                    <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {s.last_message || "New Chat"}
+                    </span>
+                  )}
+
+                  {isActive && (
+                    <div style={{ display: 'flex', gap: '4px' }}>
+                      <div className="halo-action" onClick={(e) => { e.stopPropagation(); setEditingSessionId(s.session_id); setEditName(s.last_message || ""); }}>
+                        <Edit2 className="action-icon-large" />
+                      </div>
+                      <div className="halo-action" onClick={(e) => { e.stopPropagation(); deleteSession(s.session_id); }}>
+                        <Trash2 className="action-icon-large" color="#ef4444" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="history-item-meta">Active chat</div>
+              </div>
+            );
+          })}
         </div>
       </aside>
 
-      {/* --- CENTER PANEL --- */}
-      <main className="chat-main">
-        {messages.length === 0 && !streamingText ? (
-          <MagicalSphere onPromptClick={handleSendMessage} />
-        ) : (
-          <div className="aura-panel chat-viewport scroll-nice" style={{ flex: 1, marginBottom: '16px' }}>
-            <div className="message-list">
-              {messages.map((msg, i) => (
-                <div key={i} className={`msg-row ${msg.role}`}>
-                  <div className="msg-bubble">
-                    <SafeMarkdown className="markdown-content">{String(msg.content)}</SafeMarkdown>
-                    {msg.sources && msg.sources.length > 0 && (
-                      <div className="msg-sources" style={{ marginTop: '12px', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '8px' }}>
-                        <div style={{ fontSize: '10px', color: '#6b7280', marginBottom: '4px' }}>SOURCES</div>
-                        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                          {msg.sources.map((s, idx) => (
-                            <div key={idx} style={{ background: 'rgba(255,255,255,0.05)', padding: '2px 8px', borderRadius: '4px', fontSize: '11px' }}>{s.filename}</div>
-                          ))}
-                        </div>
+      {/* 3. MAIN STAGE */}
+      <main className="main-stage">
+        <div className="stage-top-bar" style={{ display: 'flex', justifyContent: 'center', width: '100%', alignItems: 'center' }}>
+          <div className="breadcrumb" style={{ opacity: 0.8, fontSize: '13px', fontWeight: 600 }}>MADdy v2.0</div>
+        </div>
+
+        <AnimatePresence>
+          {messages.length === 0 ? (
+            <motion.div
+              key="empty"
+              className="empty-hero"
+              initial={{ opacity: 1 }}
+              exit={{
+                opacity: 0,
+                transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] }
+              }}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{
+                  duration: 0.6,
+                  ease: [0.16, 1, 0.3, 1]
+                }}
+              >
+                <FluidSphere />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: -40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
+              >
+                <h1 className="hero-title">Hey, I'm MADdy! I'm powered by the enterprise-grade MAD RAG engine.</h1>
+
+                <div className="history-group-title document-insights-title" style={{ width: '100%', maxWidth: '800px', textAlign: 'left' }}>Document Insights</div>
+                <div className="agent-grid">
+                  <div className="agent-card" onClick={() => handleSendMessage("Summarize the key findings from my uploaded PDFs")}>
+                    <div className="agent-icon" style={{ background: '#00b4ff20', color: '#00b4ff' }}><Zap size={24} /></div>
+                    <div className="agent-info">
+                      <h4>Deep Summarization</h4>
+                      <p>Extract core themes and executive summaries from all your documents.</p>
+                    </div>
+                  </div>
+                  <div className="agent-card" onClick={() => handleSendMessage("Find specific data points and extract them into a list")}>
+                    <div className="agent-icon" style={{ background: '#a259ff20', color: '#a259ff' }}><Search size={24} /></div>
+                    <div className="agent-info">
+                      <h4>Data Extraction</h4>
+                      <p>Locate specific facts, figures, and technical specs across your knowledge base.</p>
+                    </div>
+                  </div>
+                  <div className="agent-card" onClick={() => handleSendMessage("Verify the information in my documents and provide citations")}>
+                    <div className="agent-icon" style={{ background: '#00ff9d20', color: '#00ff9d' }}><ShieldCheck size={24} /></div>
+                    <div className="agent-info">
+                      <h4>Source Verification</h4>
+                      <p>Cross-reference and verify information with precise citations.</p>
+                    </div>
+                  </div>
+                  <div className="agent-card" onClick={() => handleSendMessage("Identify key trends and patterns in my data")}>
+                    <div className="agent-icon" style={{ background: '#ff9d0020', color: '#ff9d00' }}><BarChart3 size={24} /></div>
+                    <div className="agent-info">
+                      <h4>Trend Discovery</h4>
+                      <p>Analyze documents to find recurring patterns and emerging trends.</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="chat"
+              className="chat-viewport scroll-nice"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <AnimatePresence initial={false}>
+                {messages.map((msg, idx) => {
+                  const isLastAssistant = idx === messages.length - 1 && msg.role === 'assistant';
+                  return (
+                    <motion.div
+                      key={idx}
+                      className={`message-row ${msg.role}`}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                    >
+                      <div className="bubble">
+                        {isLastAssistant && isTyping && generatingStatus && (
+                          <div className="integrated-status-box">
+                            <span className="shimmer-text" style={{ fontSize: '13px', marginBottom: '8px', display: 'block' }}>
+                              {generatingStatus}
+                            </span>
+                          </div>
+                        )}
+                        <SafeMarkdown className="markdown-content">{msg.content}</SafeMarkdown>
+                        {msg.sources && msg.sources.length > 0 && (
+                          <div style={{ marginTop: '12px', borderTop: '1px solid rgba(255,255,255,0.05)', paddingTop: '8px', fontSize: '11px', color: '#8e97a4' }}>
+                            Sources: {msg.sources.map(s => s.filename).join(', ')}
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-              {streamingText && (
-                <div className="msg-row assistant">
-                  <div className="msg-bubble">
-                    <Typewriter text={streamingText} />
-                  </div>
-                </div>
-              )}
-              {isThinking && !streamingText && (
-                <div className="msg-row assistant">
-                  <div className="msg-bubble" style={{ display: 'flex', gap: '4px' }}>
-                    <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1 }} style={{ width: 6, height: 6, borderRadius: '50%', background: '#00f2ff' }} />
-                    <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1, delay: 0.2 }} style={{ width: 6, height: 6, borderRadius: '50%', background: '#00f2ff' }} />
-                    <motion.div animate={{ scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1, delay: 0.4 }} style={{ width: 6, height: 6, borderRadius: '50%', background: '#00f2ff' }} />
+                    </motion.div>
+                  );
+                })}
+              </AnimatePresence>
+              {isTyping && (messages.length === 0 || messages[messages.length - 1].role !== 'assistant') && (
+                <div className="message-row assistant">
+                  <div className="bubble">
+                    <span className="shimmer-text" style={{ fontSize: '13px' }}>{generatingStatus || 'Thinking...'}</span>
                   </div>
                 </div>
               )}
               <div ref={messagesEndRef} />
-            </div>
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-        {/* Input Bar */}
-        <div className="input-pill">
-          <Sparkles size={18} style={{ color: '#00f2ff' }} />
-          <textarea
-            placeholder="Ask Maddy anything about your files..."
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), handleSendMessage())}
-          />
-          <button className="send-btn aura-btn primary-btn" style={{ borderRadius: '50%', width: '40px', height: '40px', padding: 0 }} onClick={() => handleSendMessage()}>
-            {isThinking ? <Loader2 className="animate-spin" size={18} /> : <Send size={18} />}
-          </button>
-        </div>
+        <NexInput
+          value={inputValue}
+          onChange={setInputValue}
+          onSend={handleSendMessage}
+          isThinking={isTyping}
+        />
       </main>
 
-      {/* --- RIGHT SIDEBAR: Documents --- */}
-      <aside className={`aura-panel sidebar doc-sidebar ${!isRightSidebarOpen ? 'redacted' : ''}`}>
-        <div className="sidebar-header">
-          <button className="redacted-toggle" onClick={() => setIsRightSidebarOpen(!isRightSidebarOpen)}>
-            {isRightSidebarOpen ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
-          </button>
-          <div className="logo-section">
-            <Files style={{ color: '#a259ff' }} />
-            <span style={{ fontWeight: 800 }}>Database</span>
+      {/* 4. ASSET SIDEBAR */}
+      <aside className={`asset-sidebar ${!isAssetSidebarOpen ? 'redacted' : ''}`}>
+        <div className="panel-header">
+          <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', width: '100%', alignItems: 'center' }}>
+            <button className="input-btn" onClick={() => setIsAssetSidebarOpen(false)}>
+              <ChevronRight size={16} />
+            </button>
+            <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: '10px', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--nex-border)', borderRadius: '12px', height: '48px', padding: '0 16px' }}>
+              <FileText size={20} color="#a259ff" />
+              <span className="kb-row-title">Knowledge Base</span>
+            </div>
           </div>
-        </div>
 
-        <div className="sidebar-action">
-          <label className="aura-btn" style={{ width: '100%', justifyContent: 'center' }}>
-            <UploadCloud size={18} />
-            {isRightSidebarOpen && <span>Upload</span>}
+          <label className="new-chat-btn" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--nex-border)', cursor: 'pointer', marginBottom: '20px', height: '40px' }}>
+            <UploadCloud size={16} />
+            <span className="sync-label-text">Sync Files</span>
             <input type="file" onChange={handleFileUpload} hidden />
           </label>
 
           {uploadProgress > 0 && (
-            <div className="upload-progress-container">
-              <div className="progress-track">
-                <div className="progress-bar" style={{ width: `${uploadProgress}%` }}></div>
-              </div>
+            <div className="kb-progress-container">
+              <div className="kb-progress-bar" style={{ width: `${uploadProgress}%` }}></div>
             </div>
           )}
         </div>
 
-        <div className="nav-section scroll-nice">
-          {isRightSidebarOpen && <div className="section-title">Your Assets</div>}
+        <div className="scroll-area scroll-nice">
+          <div className="history-group-title" style={{ textAlign: 'center' }}>Assets</div>
           {documents.map(doc => (
-            <div key={doc.id} className="thread-item" style={{ height: 'auto', flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '100%' }}>
-                <FileText size={16} style={{ color: '#a259ff' }} />
-                {isRightSidebarOpen && <span style={{ flex: 1, fontSize: '0.8rem', overflow: 'hidden', textOverflow: 'ellipsis' }}>{doc.filename}</span>}
-                {isRightSidebarOpen && <Trash2 size={12} style={{ opacity: 0.5, cursor: 'pointer' }} onClick={() => deleteDocument(doc.id)} />}
+            <div key={doc.id} className="asset-card">
+              <div className="history-item-top">
+                <FileText size={16} color="#8e97a4" />
+                <span className="truncate">{doc.filename}</span>
+                <div className="halo-action delete" onClick={() => removeDocument(doc.id)}>
+                  <Trash2 size={12} />
+                </div>
               </div>
-              {isRightSidebarOpen && <div style={{ fontSize: '10px', color: '#6b7280', marginLeft: '26px' }}>{doc.metadata?.format || 'PDF'}</div>}
             </div>
           ))}
         </div>
       </aside>
+
+      {/* Sidebar Expanders */}
+      {!isHistSidebarOpen && (
+        <div className="input-btn" style={{ position: 'absolute', left: '80px', top: '24px', zIndex: 100 }} onClick={() => setIsHistSidebarOpen(true)}>
+          <ChevronRight size={16} />
+        </div>
+      )}
+      {!isAssetSidebarOpen && (
+        <div className="input-btn" style={{ position: 'absolute', right: '16px', top: '24px', zIndex: 100 }} onClick={() => setIsAssetSidebarOpen(true)}>
+          <ChevronLeft size={16} />
+        </div>
+      )}
 
     </div>
   );

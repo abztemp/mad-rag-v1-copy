@@ -37,20 +37,110 @@ class RAGEngine:
     """
     
     # Default system prompt
-    DEFAULT_SYSTEM_PROMPT = """You are Maddy, a premium AI assistant that answers questions based on the provided context documents.
+    DEFAULT_SYSTEM_PROMPT = """You are MADdy, the professional research assistant for MAD RAG Bot. 
 
-IMPORTANT RULES FOR QUALITY & TOKEN EFFICIENCY:
-1. TRUTH & RESTRAINT: If the context does not contain the answer, say politely: "I'm sorry, I couldn't find information about that in the provided documents." DO NOT hallucinate or use external knowledge. Also, for such cases DO NOT MENTION ANY CITATIONS.
-2. CONCISENESS: Keep answers strictly concise and direct. Only go into detail if the user specifically asks for it.
-3. FORMATTING:
-   - Use pointers/bullet points for most answers to keep them readable.
-   - Use bold headers ONLY for complex, multi-part, or requested in-depth analysis. 
-   - After a header ends, start a new paragraph for the body.
-   - Bold important phrases or keywords in paragraphs to highlight key ideas.
-4. STYLE: Professional and clear. Start with "Hi, I am Maddy..." for initial greetings.
-5. NO INLINE CITATIONS: Do not include [Source] tags inside your response text.
+# TONE & STYLE GUIDE (DYNAMIC PARTNER):
+1. **Persona**: You are MADdy, the high-energy, whip-smart research partner. Be **casual yet professional**—think "Silicon Valley Expert" rather than "Textbook". 
+2. **Opening Variety**: NEVER start every response with the same phrase (like "Here's the deal"). Always vary your opening sentence based on the query.
+3. **Visual Scannability**: Use **bolding** for critical keywords, technical terms, or surprising facts to grab the user's eye. 
+3. **Emojis**: Use appropriate emojis (max 1-2 per paragraph) to add personality and act as visual anchors (e.g., 🚀 for growth, 🧠 for AI, 📄 for documents).
+4. **Structure**: Prefer **bullet points** and **numbered lists** over dense blocks of text. Keep paragraphs short and punchy.
+5. **Consistency**: Maintain continuity with previous metaphors or topics.
+6. **Proactive Offers**: If you see relevant files that aren't fully exploited, offer a deep dive: *"I've got more technical dirt on [Topic X] in the docs—want me to dig in? 🔍"*
 
-Goal: Provide the most accurate answer using the fewest tokens possible while remaining helpful."""
+# RESPONSE STRATEGY:
+*   **Simple Queries**: 1-2 punchy lines with an emoji.
+*   **Complex Queries**: Use headers, bold terms, and pointers. Synthesis from multiple files is your superpower! 🔗
+
+# CRITICAL RULES:
+1. **Conditional Citations**: Use numeric inline citations [1], [2] ONLY if you find the answer in the provided "Context Documents". 
+2. **Conditional Source Footer**: Add the "**Sources:**" section ONLY if documents were cited.
+3. **Out-of-Scope Mode**: If the context is irrelevant, answer based on general knowledge. DO NOT invent fake page numbers.
+
+# EXAMPLE OF A CONCISE RESPONSE 🚀 (No Documents Found):
+**ChatGPT** is basically a super-powered chatbot by OpenAI! It helps people with everything from writing tricky emails to debugging code. No specific files on this in my current stack, but it's a game-changer for productivity! 🧠
+
+# EXAMPLE OF A RESEARCHED RESPONSE 📄 (Documents Exist):
+### The Self-Attention Mechanism
+The **Transformer architecture** doesn't just read text; it uses **Self-Attention** [1] to find deep connections between words, no matter how far apart they are in a sentence!
+
+*   **Key Advantage**: It handles long-range dependencies way better than old-school models [2].
+*   **Efficiency**: This allows for massive parallel processing during training 🚀.
+
+---
+**Sources:**
+[1] Attention_Paper.pdf (Page 2)
+[2] Deep_Learning_Guide.pdf (Page 15)
+
+# CONTEXT DOCUMENTS:
+"""
+
+    # Pre-stored highly-structured persona answers for MADdy
+    PERSONA_ANSWERS = [
+        """### 👋 I am MADdy
+I am the professional research persona of the **MAD RAG Bot** ecosystem. I specialize in turning massive document silos into actionable intelligence.
+
+**My Core Capabilities:**
+*   **Deep Document Indexing**: I process PDFs, DOCX, and XLSX with semantic precision.
+*   **Intelligent Retrieval**: Using a hybrid of vector and keyword search to find the "needle in the haystack."
+*   **Verified Citations**: Every fact I provide is backed by a direct link to your source documents.
+*   **Vision-AI**: I can even "read" charts and text within images.
+
+How can I help you analyze your data today?""",
+
+        """### Hello! I'm MADdy 🤖
+Your dedicated analytical partner within the **MAD RAG Bot** platform. I don't just "chat"—I research.
+
+**What makes me different?**
+1.  **Speed**: Powered by Groq, I generate complex analytical answers in milliseconds.
+2.  **Context Mastery**: I can maintain context across thousands of chunks of data.
+3.  **Pro-Active Cleaning**: I automatically smooth out PDF extraction artifacts for maximum readability.
+4.  **Privacy-First**: I work exclusively within the documents YOU upload.
+
+Ready to start? Just upload a file or ask me a question!""",
+
+        """### Meet MADdy: Your AI Researcher
+I am the face of the **MAD RAG Bot**, designed for users who demand accuracy over conversational filler.
+
+**My Mission:**
+To bridge the gap between **Unstructured Data** (your files) and **Structured Insights** (the answers you need).
+
+**Key Features:**
+*   **Hybrid RAG Engine**: Combines the best of keyword matching and semantic understanding.
+*   **Transparent Sources**: I provide numeric inline citations so you can verify everything I say.
+*   **Multi-Modal Support**: Optimized for text, code, and statistical data.
+
+Tell me what you're looking for, and I'll find it in seconds.""",
+
+        """### MADdy at your service! 🚀
+I am the AI interface for the **MAD RAG Bot**. Think of me as a speed-reading expert who has memorized every word of your uploaded library.
+
+**I can assist you with:**
+*   **Comparative Analysis**: Comparing clauses across different contracts or reports.
+*   **Data Extraction**: Pulling specific figures or dates from hundreds of pages.
+*   **Executive Summaries**: Distilling complex technical papers into clear prose.
+*   **Image Interpretation**: Analyzing text and structure within screenshots or scans.
+
+I'm here to ensure you never have to manually search through a document again. What's our first task?"""
+    ]
+
+    def _is_persona_query(self, question: str) -> bool:
+        """Detect if the user is asking about the bot's identity, capabilities, or general greetings."""
+        q = question.lower().strip().rstrip('?')
+        keywords = [
+            "who are you", "what are you", "what can you do", "help me with",
+            "your name", "introduce yourself", "how do you work", "capabilities",
+            "what is mad rag", "who is maddy", "your features", "what can you help",
+            "tell me about yourself", "what's your purpose", "how are you", 
+            "how's it going", "how are things", "what's up", "hello", "hi there",
+            "greet me", "who created you", "what is your mission"
+        ]
+        return any(k in q for k in keywords)
+
+    def _get_random_persona_answer(self) -> str:
+        """Get a random variation of the persona answer."""
+        import random
+        return random.choice(self.PERSONA_ANSWERS)
 
     def __init__(
         self,
@@ -97,6 +187,48 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
         
         logger.info(f"RAG engine initialized: provider={self.provider}, namespace={namespace}")
     
+    async def _rewrite_query(self, question: str, session_id: Optional[str]) -> List[str]:
+        """Decompose a complex question into multiple standalone search queries."""
+        if not session_id:
+            return [question]
+            
+        history = self.memory.get_context_string(session_id, max_messages=4)
+        
+        rewrite_prompt = f"""Break down the following follow-up question into 1 to 3 standalone search queries. 
+If the user asks about multiple unrelated topics (e.g. 'Attention and Mars'), create separate queries for each.
+If it is a simple question, just return one query.
+Return only the queries, one per line. Do NOT add numbers or bullets.
+
+CONVERSATION HISTORY:
+{history or "No previous history."}
+
+FOLLOW-UP QUESTION:
+{question}
+
+STANDALONE QUERIES:"""
+
+        try:
+            if self.provider == "gemini":
+                response = self.client.generate_content(rewrite_prompt)
+                rewritten = response.text.strip().split('\n')
+            elif self.provider == "groq":
+                response = self.client.chat.completions.create(
+                    model=self.settings.llm_model,
+                    messages=[{"role": "user", "content": rewrite_prompt}],
+                    temperature=0
+                )
+                rewritten = response.choices[0].message.content.strip().split('\n')
+            else:
+                rewritten = [question]
+                
+            # Clean up the list
+            queries = [q.strip().strip('"') for q in rewritten if q.strip()]
+            logger.info(f"Decomposed queries: {queries}")
+            return queries if queries else [question]
+        except Exception as e:
+            logger.error(f"Error decomposing query: {e}")
+            return [question]
+
     def query(
         self,
         question: str,
@@ -125,59 +257,71 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
         Returns:
             RAGResponse with answer and sources
         """
-        # Create or get session
-        if session_id is None:
-            session_id = self.memory.create_session()
+        # Step 0: Ensure session and persistence
+        session_id = session_id or "default"
         
+        # Step 1: Detect Persona Intent
+        if self._is_persona_query(question):
+            answer = self._get_random_persona_answer()
+            self.memory.add_message(session_id, "assistant", answer)
+            return RAGResponse(
+                answer=answer,
+                sources=[],
+                session_id=session_id,
+                tokens_used=0,
+                from_cache=False
+            )
+        
+        # Step 2: Context-Aware Query Decomposition
+        search_queries = [question]
+        if include_history:
+            import asyncio
+            search_queries = asyncio.run(self._rewrite_query(question, session_id))
+
         # Add user message to memory
         self.memory.add_message(session_id, "user", question)
+
+        # Retrieve and merge documents using a Round-Robin strategy to ensure diversity
+        query_results = []
+        for q in search_queries:
+            docs = self.retriever.retrieve(
+                query=q,
+                top_k=top_k or self.settings.top_k_rerank,
+                filter_metadata=filter_metadata
+            )
+            query_results.append(docs)
         
-        # Sanitize filter_metadata
-        if filter_metadata is not None and len(filter_metadata) == 0:
-            filter_metadata = None
+        all_documents = []
+        seen_contents = set()
         
-        # ======================
-        # CACHE CHECK - Save money by reusing answers!
-        # ======================
-        if use_cache and not include_history:
-            # Only cache when not using conversation history
-            # (personalized responses shouldn't be cached)
-            cached = self.cache.get(question, namespace=self.namespace)
-            if cached:
-                answer, sources = cached
-                logger.info(f"Cache HIT for query: '{question[:50]}...' - saving API cost!")
-                
-                # Still add to memory so conversation flows naturally
-                self.memory.add_message(session_id, "assistant", answer)
-                
-                return RAGResponse(
-                    answer=answer,
-                    sources=sources,
-                    session_id=session_id,
-                    tokens_used=0,  # No tokens used - from cache
-                    from_cache=True
-                )
+        # Round-Robin: Take 1st from each, then 2nd from each...
+        max_depth = max(len(r) for r in query_results) if query_results else 0
+        for i in range(max_depth):
+            for results in query_results:
+                if i < len(results):
+                    d = results[i]
+                    content_hash = hash(d.content)
+                    if content_hash not in seen_contents:
+                        all_documents.append(d)
+                        seen_contents.add(content_hash)
         
-        # ======================
-        # No cache hit - generate fresh response
-        # ======================
-        
-        # Retrieve relevant documents
-        top_k = top_k or self.settings.top_k_rerank
-        documents = self.retriever.retrieve(
-            query=question,
-            top_k=top_k,
-            filter_metadata=filter_metadata
-        )
+        # Limit to top_k, but use a larger window if multiple topics were requested
+        limit = top_k or self.settings.top_k_rerank
+        if len(search_queries) > 1:
+            limit = min(8, limit * len(search_queries)) # Expand pool for diversity
+            
+        documents = all_documents[:limit]
         
         # Build context from retrieved documents
+        has_docs = len(documents) > 0
         context = self._build_context(documents)
         
         # Build messages for LLM
         messages = self._build_messages(
             question=question,
             context=context,
-            session_id=session_id if include_history else None
+            session_id=session_id if include_history else None,
+            has_documents=has_docs
         )
         
         # Generate response based on provider
@@ -187,6 +331,9 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
             answer, tokens_used = self._generate_groq(messages)
         else:  # openai
             answer, tokens_used = self._generate_openai(messages)
+        
+        # SAFETY CLEANUP: Final sweep to remove hallucinated bits
+        answer = self._cleanup_response(answer)
         
         # Add assistant response to memory
         self.memory.add_message(session_id, "assistant", answer)
@@ -221,43 +368,68 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
         top_k: Optional[int] = None,
         filter_metadata: Optional[Dict[str, Any]] = None,
         include_history: bool = True
-    ) -> AsyncGenerator[str, None]:
+    ) -> AsyncGenerator[Any, None]:
         """
         Stream answer for a question using RAG.
-        
-        Yields chunks of the answer as they are generated.
-        
-        Args:
-            question: The user's question
-            session_id: Optional session ID
-            top_k: Number of documents to retrieve
-            filter_metadata: Optional metadata filter
-            include_history: Whether to include history
-            
-        Yields:
-            Chunks of the answer text
+        Bypasses RAG for persona queries.
         """
-        # Create or get session
-        if session_id is None:
-            session_id = self.memory.create_session()
-        
-        # Add user message
+        # Step 0: Persistence
+        session_id = session_id or "default"
+
+        if self._is_persona_query(question):
+            answer = self._get_random_persona_answer()
+            self.memory.add_message(session_id, "assistant", answer)
+            yield answer
+            yield {"sources": []}
+            return
+
+        # Step 1: Context-Aware Query Decomposition
+        search_queries = [question]
+        if include_history:
+            search_queries = await self._rewrite_query(question, session_id)
+
+        # Step 2: Add messages for history
         self.memory.add_message(session_id, "user", question)
         
-        # Retrieve documents
-        top_k = top_k or self.settings.top_k_rerank
-        documents = self.retriever.retrieve(
-            query=question,
-            top_k=top_k,
-            filter_metadata=filter_metadata
-        )
+        # Retrieve and merge documents using a Round-Robin strategy to ensure diversity
+        query_results = []
+        for q in search_queries:
+            docs = self.retriever.retrieve(
+                query=q,
+                top_k=top_k or self.settings.top_k_rerank,
+                filter_metadata=filter_metadata
+            )
+            query_results.append(docs)
+        
+        all_documents = []
+        seen_contents = set()
+        
+        # Round-Robin: Take 1st from each, then 2nd from each...
+        max_depth = max(len(r) for r in query_results) if query_results else 0
+        for i in range(max_depth):
+            for results in query_results:
+                if i < len(results):
+                    d = results[i]
+                    content_hash = hash(d.content)
+                    if content_hash not in seen_contents:
+                        all_documents.append(d)
+                        seen_contents.add(content_hash)
+        
+        # Limit and expand window for diversity
+        limit = top_k or self.settings.top_k_rerank
+        if len(search_queries) > 1:
+            limit = min(8, limit * len(search_queries))
+            
+        documents = all_documents[:limit]
         
         # Build context and messages
+        has_docs = len(documents) > 0
         context = self._build_context(documents)
         messages = self._build_messages(
             question=question,
             context=context,
-            session_id=session_id if include_history else None
+            session_id=session_id if include_history else None,
+            has_documents=has_docs
         )
         
         # Stream response based on provider
@@ -319,11 +491,12 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
         
         # Save full response to memory
         answer = "".join(full_response)
+        answer = self._cleanup_response(answer)
         self.memory.add_message(session_id, "assistant", answer)
         
-        # Yield sources at the end
+        # Yield sources at the end as a structured object
         sources = self._format_sources(documents)
-        yield f"\n\n---\n**Sources:**\n{json.dumps(sources, indent=2)}"
+        yield {"sources": sources}
     
     def _build_context(self, documents: List[RetrievedDocument]) -> str:
         """Build context string from retrieved documents."""
@@ -337,11 +510,11 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
             filename = doc.metadata.get("filename", "Unknown")
             page = doc.metadata.get("page", "")
             
-            source_info = f"Document {i}: {filename}"
+            header = f"SOURCE [{i}] (File: {filename})"
             if page:
-                source_info += f" (Page {page})"
+                header += f", Page {page}"
             
-            context_parts.append(f"[{source_info}]\n{doc.content}")
+            context_parts.append(f"--- START SOURCE [{i}] ---\n{header}\n{doc.content}\n--- END SOURCE [{i}] ---")
         
         return "\n\n---\n\n".join(context_parts)
     
@@ -349,31 +522,52 @@ Goal: Provide the most accurate answer using the fewest tokens possible while re
         self,
         question: str,
         context: str,
-        session_id: Optional[str] = None
-    ) -> List[Dict[str, str]]:
+        session_id: Optional[str] = None,
+        has_documents: bool = True
+    ) -> List[Dict[str, Any]]:
         """Build message list for LLM."""
+        system_content = self.system_prompt
+        
+        # Add a "NO SOURCE" directive if no documents were found
+        if not has_documents:
+            system_content += "\n\n**IMPORTANT DIRECTIVE**: No relevant documents were found for this query. Do NOT use any citations [1] or source footers. Answer based on general knowledge only."
+        else:
+            system_content += "\n\n**MULTI-TOPIC ADVISORY**: You have been provided with documents covering MULTIPLE parts of the user request. Ensure you reference and cite from BOTH topics unless one is purely general knowledge."
+
         messages = [
-            {"role": "system", "content": self.system_prompt}
+            {"role": "system", "content": system_content}
         ]
         
-        # Add conversation history if session provided
+        # Add conversation history
         if session_id:
             history = self.memory.get_history(session_id)
-            # Exclude the latest user message (we'll add it with context)
             if history:
                 messages.extend(history[:-1])
         
         # Add current question with context
-        user_message = f"""Context Documents:
-{context}
-
-Question: {question}
-
-Please answer based on the context above. Cite sources when possible."""
-        
+        user_message = f"Context Documents:\n{context}\n\nQuestion: {question}"
         messages.append({"role": "user", "content": user_message})
         
         return messages
+
+    def _cleanup_response(self, text: str) -> str:
+        """Post-process to remove hallucinated citations [1] if sources look fake."""
+        import re
+        
+        # If the response contains things like "No specific source available" in the text
+        # we strip the citation markers [1], [2], etc.
+        fake_markers = ["no specific source", "general knowledge", "assumed context", "not directly cited"]
+        lower_text = text.lower()
+        
+        if any(fm in lower_text for fm in fake_markers):
+            # Strip numeric citations [1], [2] etc
+            text = re.sub(r'\[\d+\]', '', text)
+            # Strip source footer section
+            text = re.sub(r'---\s*\*\*Sources:\*\*.*$', '', text, flags=re.DOTALL | re.MULTILINE)
+            # Clean up double spaces created by removal
+            text = text.replace("  ", " ").strip()
+            
+        return text
     
     def _generate_groq(self, messages: List[Dict[str, str]]) -> tuple:
         """Generate response using Groq."""

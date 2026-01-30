@@ -109,6 +109,22 @@ class HybridRetriever:
         if use_reranking and self.enable_reranking and results:
             results = self._rerank(query, results)
         
+        # Apply score threshold filtering (only if similarity_threshold > 0)
+        threshold = self.settings.similarity_threshold
+        if threshold > 0:
+            # Note: RRF scores are very small, so we only apply threshold to semantic/reranked
+            initial_count = len(results)
+            if use_reranking and self.enable_reranking:
+                # Reranker scores: usually > 0 is good, but let's be conservative
+                # Mapping settings.similarity_threshold (0.5) to reranker scale is tricky
+                # We'll use a heuristic for now
+                results = [r for r in results if r.score > -2.0]
+            elif not use_hybrid:
+                results = [r for r in results if r.score >= threshold]
+                
+            if len(results) < initial_count:
+                logger.info(f"Filtered out {initial_count - len(results)} low-relevance documents (threshold={threshold})")
+
         # Return top_k results
         final_results = results[:top_k]
         

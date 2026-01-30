@@ -1812,47 +1812,1328 @@ Please retry in 6.114986761s. [links {
 2026-01-30 00:06:46 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
 2026-01-30 00:06:46 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
 2026-01-30 00:06:46 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
-2026-01-31 00:38:58 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
-2026-01-31 00:38:58 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
-2026-01-31 00:38:58 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
-2026-01-31 00:38:58 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
-2026-01-31 00:38:58 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
-2026-01-31 00:38:59 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
-2026-01-31 00:38:59 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
-2026-01-31 00:38:59 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
-2026-01-31 00:38:59 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
-2026-01-31 00:38:59 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=groq, namespace=default
-2026-01-31 00:38:59 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
-2026-01-31 00:38:59 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
-2026-01-31 00:38:59 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
-2026-01-31 00:44:36 | DEBUG    | app.core.memory:create_session:136 | Created session: 566ddfe6-d057-4496-b050-bac5d77725b9 for user: None
-2026-01-31 00:44:36 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
-2026-01-31 00:44:36 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 289 documents
-2026-01-31 00:44:45 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
-2026-01-31 00:44:45 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
-2026-01-31 00:44:45 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'Hello, how are you?...'
-2026-01-31 00:44:49 | INFO     | app.core.rag_engine:query:204 | Generated answer for query: 'Hello, how are you?...' (tokens: 699)
-2026-01-31 00:44:49 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=566ddfe6-d057-4496-b050-bac5d77725b9, tokens=699
-2026-01-31 00:59:49 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
-2026-01-31 00:59:50 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
-2026-01-31 00:59:50 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
-2026-01-31 00:59:50 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
-2026-01-31 00:59:50 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
-2026-01-31 00:59:51 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
-2026-01-31 00:59:51 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
-2026-01-31 00:59:51 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
-2026-01-31 00:59:51 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
-2026-01-31 00:59:51 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
-2026-01-31 00:59:51 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=groq, namespace=default
-2026-01-31 00:59:51 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
-2026-01-31 00:59:51 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
-2026-01-31 00:59:51 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
-2026-01-31 01:01:48 | DEBUG    | app.core.memory:create_session:136 | Created session: 91896e33-8688-493b-825d-2da41e21448d for user: None
-2026-01-31 01:01:48 | DEBUG    | app.core.memory:create_session:136 | Created session: 32dc1752-0b01-4c83-bb54-a01a15a8aaa3 for user: None
-2026-01-31 01:01:49 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
-2026-01-31 01:01:49 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 289 documents
-2026-01-31 01:01:58 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
-2026-01-31 01:01:58 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
-2026-01-31 01:01:58 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'Summarize my recent research papers...'
-2026-01-31 01:01:59 | INFO     | app.core.rag_engine:query:204 | Generated answer for query: 'Summarize my recent research papers...' (tokens: 1060)
-2026-01-31 01:01:59 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=32dc1752-0b01-4c83-bb54-a01a15a8aaa3, tokens=1060
+2026-01-30 20:54:11 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 20:54:11 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 20:54:11 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 20:54:11 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 20:54:12 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=models/embedding-001, keys=1
+2026-01-30 20:54:13 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=143
+2026-01-30 20:54:13 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 20:54:13 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 20:54:13 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 20:54:13 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=gemini, namespace=default
+2026-01-30 20:54:13 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 20:54:13 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 20:54:13 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 20:54:51 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769786678698 for user: None
+2026-01-30 20:54:52 | ERROR    | app.vectorstore.embeddings:embed_text:164 | Embedding generation failed: 404 models/models/embedding-001 is not found for API version v1beta, or is not supported for embedContent. Call ListModels to see the list of available models and their supported methods.
+2026-01-30 20:54:52 | ERROR    | app.api.routes.chat:generate:177 | Streaming error: 404 models/models/embedding-001 is not found for API version v1beta, or is not supported for embedContent. Call ListModels to see the list of available models and their supported methods.
+2026-01-30 20:55:38 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 20:55:38 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 20:55:38 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 20:55:38 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 20:55:38 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 20:55:39 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=143
+2026-01-30 20:55:39 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 20:55:39 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 20:55:39 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 20:55:39 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=gemini, namespace=default
+2026-01-30 20:55:39 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 20:55:39 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 20:55:39 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 20:56:23 | INFO     | app.api.routes.upload:upload_document:135 | Saved uploaded file: data/uploads/a96d70ef_amd-annotation-guidelines 2.pdf
+2026-01-30 20:56:25 | WARNING  | app.processing.ocr:__init__:39 | Tesseract not available: tesseract is not installed or it's not in your PATH. See README file for more information.. OCR will be disabled.
+2026-01-30 20:56:25 | INFO     | app.processing.vision:__init__:67 | Vision processor initialized: provider=gemini, model=gemini-1.5-flash
+2026-01-30 20:56:25 | INFO     | app.processing.loader:load:101 | Loading document: a96d70ef_amd-annotation-guidelines 2.pdf (format: .pdf)
+2026-01-30 20:56:25 | INFO     | app.processing.loader:load:105 | Loaded 1 document(s) from a96d70ef_amd-annotation-guidelines 2.pdf
+2026-01-30 20:56:25 | DEBUG    | app.processing.chunker:__init__:66 | Chunker initialized: size=1000, overlap=200
+2026-01-30 20:56:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 863
+2026-01-30 20:56:25 | INFO     | app.processing.chunker:chunk_documents:125 | Created 1 total chunks from 1 documents
+2026-01-30 20:56:25 | ERROR    | app.api.routes.upload:upload_document:184 | Error processing upload: Collection expecting embedding with dimension of 3072, got 768
+2026-01-30 20:56:40 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769786795077 for user: None
+2026-01-30 20:56:40 | ERROR    | app.api.routes.chat:generate:177 | Streaming error: Collection expecting embedding with dimension of 3072, got 768
+2026-01-30 20:56:46 | DEBUG    | app.vectorstore.embeddings:embed_text:145 | Cache hit for embedding
+2026-01-30 20:56:46 | ERROR    | app.api.routes.chat:generate:177 | Streaming error: Collection expecting embedding with dimension of 3072, got 768
+2026-01-30 20:56:53 | INFO     | app.vectorstore.store:delete_by_metadata:262 | Deleted 100 documents matching filter: {'document_id': '200710584e27'}
+2026-01-30 20:56:53 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 20:56:53 | INFO     | app.api.routes.upload:delete_document:296 | Deleted document 200710584e27: 100 chunks removed
+2026-01-30 20:56:58 | INFO     | app.api.routes.upload:upload_document:135 | Saved uploaded file: data/uploads/399ec23b_economic-research-chatgpt-usage-paper.pdf
+2026-01-30 20:56:58 | INFO     | app.processing.loader:load:101 | Loading document: 399ec23b_economic-research-chatgpt-usage-paper.pdf (format: .pdf)
+2026-01-30 20:56:58 | INFO     | app.processing.loader:load:105 | Loaded 63 document(s) from 399ec23b_economic-research-chatgpt-usage-paper.pdf
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1990
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3826
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 6 chunks from text of length 4143
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3941
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3627
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2849
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2894
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2316
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2939
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2298
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2193
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1665
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1523
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1439
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2399
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 859
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2063
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3048
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1202
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2071
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2117
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 449
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 605
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1865
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 469
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3043
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 980
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2180
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2178
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 113
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1225
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3885
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1249
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 92
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 556
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1703
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3394
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2476
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2658
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2165
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1024
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2074
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1610
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1695
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1436
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1387
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1202
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1260
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1389
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1778
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1303
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 462
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2587
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2375
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 133
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 144
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1959
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 141
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 949
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 633
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 494
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 439
+2026-01-30 20:56:58 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1478
+2026-01-30 20:56:58 | INFO     | app.processing.chunker:chunk_documents:125 | Created 160 total chunks from 63 documents
+2026-01-30 20:57:16 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 20:57:16 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 20:57:16 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 20:57:16 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 20:57:17 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 20:57:17 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=0
+2026-01-30 20:57:17 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 20:57:17 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 20:57:17 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 20:57:17 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=gemini, namespace=default
+2026-01-30 20:57:17 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 20:57:17 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 20:57:17 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 20:57:27 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769786844981 for user: None
+2026-01-30 20:57:28 | DEBUG    | app.vectorstore.store:search:192 | Search returned 0 results
+2026-01-30 20:57:28 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 0 documents for query: 'Summarize the key points from my documents...'
+2026-01-30 20:57:28 | ERROR    | app.api.routes.chat:generate:177 | Streaming error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-01-30 20:57:43 | INFO     | app.api.routes.upload:upload_document:135 | Saved uploaded file: data/uploads/bad8790e_NIPS-2017-attention-is-all-you-need-Paper.pdf
+2026-01-30 20:57:46 | WARNING  | app.processing.ocr:__init__:39 | Tesseract not available: tesseract is not installed or it's not in your PATH. See README file for more information.. OCR will be disabled.
+2026-01-30 20:57:46 | INFO     | app.processing.vision:__init__:67 | Vision processor initialized: provider=gemini, model=gemini-1.5-flash
+2026-01-30 20:57:46 | INFO     | app.processing.loader:load:101 | Loading document: bad8790e_NIPS-2017-attention-is-all-you-need-Paper.pdf (format: .pdf)
+2026-01-30 20:57:46 | INFO     | app.processing.loader:load:105 | Loaded 11 document(s) from bad8790e_NIPS-2017-attention-is-all-you-need-Paper.pdf
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:__init__:66 | Chunker initialized: size=1000, overlap=200
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2908
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 4248
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1750
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2434
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3195
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3521
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3208
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3312
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2619
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3090
+2026-01-30 20:57:46 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2328
+2026-01-30 20:57:46 | INFO     | app.processing.chunker:chunk_documents:125 | Created 43 total chunks from 11 documents
+2026-01-30 20:57:57 | DEBUG    | app.vectorstore.store:add_chunks:125 | Added batch 1: 43 chunks
+2026-01-30 20:57:57 | INFO     | app.vectorstore.store:add_chunks:127 | Added 43 chunks to collection 'default'
+2026-01-30 20:57:57 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 20:57:57 | INFO     | app.api.routes.upload:upload_document:170 | Indexed document: NIPS-2017-attention-is-all-you-need-Paper.pdf (43 chunks, 14356ms)
+2026-01-30 20:58:02 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 20:58:13 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 20:58:14 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 20:58:14 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'hi...'
+2026-01-30 20:58:14 | ERROR    | app.api.routes.chat:generate:177 | Streaming error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-01-30 20:58:48 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 20:58:49 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 20:58:49 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 20:58:49 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 20:58:49 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 20:58:49 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 20:58:50 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 20:58:50 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 20:58:50 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 20:58:50 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 20:58:50 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=gemini, namespace=default
+2026-01-30 20:58:50 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 20:58:50 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 20:58:50 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 20:59:19 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 20:59:19 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 20:59:19 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 20:59:19 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 20:59:19 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 20:59:20 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 20:59:20 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 20:59:20 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 20:59:20 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 20:59:20 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=gemini, namespace=default
+2026-01-30 20:59:20 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 20:59:20 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 20:59:20 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 20:59:37 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769786976426 for user: None
+2026-01-30 20:59:38 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 20:59:38 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 20:59:47 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 20:59:47 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 20:59:47 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'Summarize the key points from my documents...'
+2026-01-30 20:59:47 | ERROR    | app.api.routes.chat:generate:177 | Streaming error: 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 12.073266627s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+}
+violations {
+}
+violations {
+}
+, retry_delay {
+  seconds: 12
+}
+]
+2026-01-30 21:00:19 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:00:19 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:00:19 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:00:19 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:00:20 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:00:20 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:00:20 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:00:20 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:00:20 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:00:20 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:00:20 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:00:20 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:00:20 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:00:34 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769787033041 for user: None
+2026-01-30 21:00:35 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:00:35 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:00:42 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:00:42 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:00:42 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'What are the main findings?...'
+2026-01-30 21:04:17 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:04:18 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:04:18 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:04:18 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:04:18 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:04:18 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:04:19 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:04:19 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:04:19 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:04:19 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:04:19 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:04:19 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:04:19 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:04:19 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:04:19 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:04:20 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:04:20 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:04:20 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:04:20 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:04:20 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:04:21 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:04:21 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:04:21 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:04:21 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:04:21 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:04:21 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:04:21 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:04:21 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:04:36 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:04:36 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:04:36 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:04:36 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:04:36 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:04:37 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:04:37 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:04:37 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:04:37 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:04:37 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:04:37 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:04:37 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:04:37 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:04:56 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769787292356 for user: None
+2026-01-30 21:04:57 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:04:57 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:05:04 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:05:05 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:05:05 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'What are the main findings?...'
+2026-01-30 21:05:36 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769787310429 for user: None
+2026-01-30 21:05:36 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:05:37 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:05:37 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'what are main findings in attention is all you nee...'
+2026-01-30 21:06:24 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:06:25 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:06:25 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:06:25 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:06:25 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:06:25 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:06:26 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:06:26 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:06:26 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:06:26 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:06:26 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:06:26 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:06:26 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:06:26 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:06:27 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:06:28 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:06:28 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:06:28 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:06:28 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:06:28 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:06:29 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:06:29 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:06:29 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:06:29 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:06:29 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:06:29 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:06:29 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:06:29 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:06:38 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:06:38 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:06:38 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:06:38 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:06:39 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:06:39 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:06:39 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:06:39 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:06:39 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:06:39 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:06:39 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:06:39 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:06:39 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:08:42 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769787507894 for user: None
+2026-01-30 21:08:43 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:08:43 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:08:50 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:08:51 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:08:51 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'summarise attention is all you need document in 4 ...'
+2026-01-30 21:10:09 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:10:10 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:10:10 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:10:10 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:10:10 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:10:10 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:10:11 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:10:11 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:10:11 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:10:11 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:10:11 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:10:11 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:10:11 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:10:11 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:10:15 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:10:15 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:10:15 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:10:15 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:10:15 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:10:16 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:10:16 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:10:16 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:10:16 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:10:16 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:10:16 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:10:16 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:10:16 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:11:54 | DEBUG    | app.core.memory:create_session:136 | Created session: 1769787704992 for user: None
+2026-01-30 21:11:55 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:11:55 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:12:04 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:12:04 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:12:04 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'summarise attention is all you need in 4 lines...'
+2026-01-30 21:19:04 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:19:04 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:19:04 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:19:04 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:19:04 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:19:05 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:19:05 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:19:05 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:19:05 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:19:05 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:19:05 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:19:05 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:19:05 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:19:53 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:19:53 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:19:53 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:19:53 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:19:53 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:19:54 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:19:54 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:19:54 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:19:54 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:19:54 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:19:54 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:19:54 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:19:54 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:21:50 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:21:51 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:21:51 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:21:51 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:21:51 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:21:51 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:21:52 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:21:52 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:21:52 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:21:52 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:21:52 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:21:52 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:21:52 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:21:52 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:21:55 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:21:55 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:21:55 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:21:55 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:21:55 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:21:56 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:21:56 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:21:56 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:21:56 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:21:56 | INFO     | app.core.rag_engine:__init__:94 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:21:56 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:21:56 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:21:56 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:22:45 | DEBUG    | app.core.memory:create_session:136 | Created session: 84a27683-1eaa-443e-b240-313d24609e90 for user: None
+2026-01-30 21:22:46 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:22:46 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:22:54 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:22:54 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:22:54 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'What is attention?...'
+2026-01-30 21:23:46 | DEBUG    | app.core.memory:create_session:136 | Created session: e1989711-d0c3-413d-8776-c7e01fdd4e52 for user: None
+2026-01-30 21:24:02 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:24:03 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:24:03 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:24:03 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:24:03 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:24:03 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:24:04 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:24:04 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:24:04 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:24:04 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:24:04 | INFO     | app.core.rag_engine:__init__:96 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:24:04 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:24:04 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:24:04 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:24:51 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:24:51 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:24:51 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:24:51 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:24:51 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:24:52 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:24:52 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:24:52 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:24:52 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:24:52 | INFO     | app.core.rag_engine:__init__:96 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:24:52 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:24:52 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:24:52 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:25:10 | DEBUG    | app.core.memory:create_session:136 | Created session: 65211a1e-498f-4b1b-b918-2c773e9a8bb5 for user: None
+2026-01-30 21:25:11 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:25:11 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:25:19 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:25:19 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:25:19 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'What can you do?...'
+2026-01-30 21:25:23 | DEBUG    | app.core.memory:create_session:136 | Created session: 5d47655e-7124-4923-93f8-a5c4d8db02eb for user: None
+2026-01-30 21:26:51 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:26:52 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:26:52 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:26:52 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:26:52 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:26:52 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:26:53 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:26:53 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:26:53 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:26:53 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:26:53 | INFO     | app.core.rag_engine:__init__:97 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:26:53 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:26:53 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:26:53 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:27:01 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:27:01 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:27:01 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:27:01 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:27:01 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:27:02 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:27:02 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:27:02 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:27:02 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:27:02 | INFO     | app.core.rag_engine:__init__:97 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:27:02 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:27:02 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:27:02 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:27:12 | DEBUG    | app.core.memory:create_session:136 | Created session: d22d45f4-a247-4377-a7b2-7d7a58f74370 for user: None
+2026-01-30 21:27:19 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:27:19 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:27:26 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:27:26 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:27:26 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'what can you do for me...'
+2026-01-30 21:30:57 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:31:41 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:31:41 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:31:41 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:31:41 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:31:41 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:31:42 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:31:42 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:31:42 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:31:42 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:31:42 | INFO     | app.core.rag_engine:__init__:97 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:31:42 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:31:42 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:31:42 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:31:42 | ERROR    | app.api.routes.chat:generate:186 | Streaming error: 'RAGEngine' object has no attribute '_is_persona_query'
+2026-01-30 21:31:54 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:31:54 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:31:54 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:31:54 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:31:54 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:31:55 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:31:55 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:31:55 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:31:55 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:31:55 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:31:55 | INFO     | app.core.rag_engine:__init__:121 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:31:55 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:31:55 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:31:55 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:32:01 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:32:01 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:32:01 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:32:01 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:32:02 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:32:02 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:32:02 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:32:02 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:32:02 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:32:02 | INFO     | app.core.rag_engine:__init__:121 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:32:02 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:32:02 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:32:02 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:32:18 | DEBUG    | app.core.memory:create_session:136 | Created session: 1f4a96f4-887c-4a9f-ba39-ff27afa39813 for user: None
+2026-01-30 21:32:56 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:33:53 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:33:54 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:33:54 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:33:54 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:33:54 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:33:54 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:33:55 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:33:55 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:33:55 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:33:55 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:33:55 | INFO     | app.core.rag_engine:__init__:162 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:33:55 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:33:55 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:33:55 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:34:01 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:34:01 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:34:01 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:34:01 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:34:01 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:34:01 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:34:01 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:34:01 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:34:01 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:34:01 | INFO     | app.core.rag_engine:__init__:162 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:34:01 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:34:01 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:34:01 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:34:12 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:36:20 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:36:21 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:36:21 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:36:21 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:36:21 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:36:21 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:36:22 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:36:22 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:36:22 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:36:22 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:36:22 | INFO     | app.core.rag_engine:__init__:168 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:36:22 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:36:22 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:36:22 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:36:28 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:36:28 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:36:28 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:36:28 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:36:29 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:36:29 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:36:29 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:36:29 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:36:29 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:36:29 | INFO     | app.core.rag_engine:__init__:168 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:36:29 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:36:29 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:36:29 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:36:40 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:36:40 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:36:41 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:36:48 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:36:49 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:36:49 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'what is attention...'
+2026-01-30 21:39:56 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:39:57 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:39:57 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:39:57 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:39:57 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:39:57 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:39:58 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:39:58 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:39:58 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:39:58 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:39:58 | INFO     | app.core.rag_engine:__init__:169 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:39:58 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:39:58 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:39:58 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:40:04 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:40:04 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:40:04 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:40:04 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:40:04 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:40:04 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:40:04 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:40:04 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:40:04 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:40:04 | INFO     | app.core.rag_engine:__init__:169 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:40:04 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:40:04 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:40:04 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:40:17 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:40:18 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:40:18 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:40:25 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:40:25 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:40:25 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'what is attention?...'
+2026-01-30 21:42:11 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:42:12 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:42:12 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:42:12 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:42:12 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:42:13 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:42:13 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:42:13 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:42:13 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:42:13 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:42:13 | INFO     | app.core.rag_engine:__init__:182 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:42:13 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:42:13 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:42:13 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:42:18 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:42:18 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:42:18 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:42:18 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:42:19 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:42:19 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:42:19 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:42:19 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:42:19 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:42:19 | INFO     | app.core.rag_engine:__init__:182 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:42:19 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:42:19 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:42:19 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:42:33 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:42:34 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:42:34 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:42:42 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:42:42 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:42:42 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'how are you?...'
+2026-01-30 21:42:56 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:42:56 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:42:56 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'what is attention...'
+2026-01-30 21:46:35 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:46:36 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:46:36 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:46:36 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:46:36 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:46:36 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:46:37 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:46:37 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:46:37 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:46:37 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:46:37 | INFO     | app.core.rag_engine:__init__:185 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:46:37 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:46:37 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:46:37 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:46:44 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:46:45 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:46:45 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:46:45 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:46:45 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:46:45 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:46:46 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:46:46 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:46:46 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:46:46 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:46:46 | INFO     | app.core.rag_engine:__init__:185 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:46:46 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:46:46 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:46:46 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:47:01 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:47:01 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:47:01 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:47:01 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:47:02 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:47:02 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:47:02 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:47:02 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:47:02 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:47:02 | INFO     | app.core.rag_engine:__init__:185 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:47:02 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:47:02 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:47:02 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:47:21 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:47:22 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:47:22 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:47:31 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:47:31 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:47:31 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'whats up...'
+2026-01-30 21:48:39 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:48:39 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:48:39 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'explain the concept of attention to a 5 year old...'
+2026-01-30 21:49:08 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:49:08 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:49:08 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'now correlate that to techincal term...'
+2026-01-30 21:51:11 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:51:12 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:51:12 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:51:12 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:51:12 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:51:12 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:51:13 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:51:13 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:51:13 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:51:13 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:51:13 | INFO     | app.core.rag_engine:__init__:185 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:51:13 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:51:13 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:51:13 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:51:19 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:51:19 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:51:19 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:51:19 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:51:19 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:51:20 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:51:20 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:51:20 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:51:20 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:51:20 | INFO     | app.core.rag_engine:__init__:185 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:51:20 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:51:20 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:51:20 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:52:02 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:52:03 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:52:03 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:52:11 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:52:11 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:52:11 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'explain attention concept to a 5 year old...'
+2026-01-30 21:52:27 | INFO     | app.core.rag_engine:_rewrite_query:220 | Rewrote query: 'now correlate it with technical terms' -> 'How do the technical concepts of attention function, query, key-value pairs, Scaled Dot-Product Attention, and Multi-Head Attention relate to the underlying mechanisms of attention in computer systems?'
+2026-01-30 21:52:27 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:52:27 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:52:27 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'How do the technical concepts of attention functio...'
+2026-01-30 21:54:47 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:54:48 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:54:48 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:54:48 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:54:48 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:54:48 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:54:49 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:54:49 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:54:49 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:54:49 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:54:49 | INFO     | app.core.rag_engine:__init__:186 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:54:49 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:54:49 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:54:49 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:54:56 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:54:56 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:54:56 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:54:56 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:54:56 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:54:56 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:54:56 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:54:56 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:54:56 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:54:57 | INFO     | app.core.rag_engine:__init__:186 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:54:57 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:54:57 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:54:57 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:55:17 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:55:18 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:55:18 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 43 documents
+2026-01-30 21:55:26 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-30 21:55:26 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:55:26 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'explain attention concept to a 10 year old...'
+2026-01-30 21:56:02 | INFO     | app.core.rag_engine:_rewrite_query:222 | Rewrote query: 'now connect this to technical terms from the paper keeping the story intact' -> 'How can the concept of attention, as illustrated by the analogy of finding a red ball in a room, be connected to technical terms from the paper "Attention Is All You Need" (such as self-attention mechanisms, query-key-value attention, and weighted sum), while preserving the intuitive understanding of attention as a tool that helps computers focus on important parts of the information, similar to how our eyes focus on specific toys in the room?'
+2026-01-30 21:56:02 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:56:02 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:56:02 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'How can the concept of attention, as illustrated b...'
+2026-01-30 21:56:26 | INFO     | app.core.rag_engine:_rewrite_query:222 | Rewrote query: 'correlate it with techinical terms' -> 'How do the technical terms from the paper, such as Scaled Dot-Product Attention, self-attention, and multiple attention heads, correlate with the concept of attention as a special tool that helps the computer understand what's important and what's not, similar to finding a specific toy, like a red ball, in a room with lots of toys, and can this correlation be used to better understand how the computer makes decisions and understands information, as described in the paper "Attention is All You Need"?'
+2026-01-30 21:56:26 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:56:27 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-30 21:56:27 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'How do the technical terms from the paper, such as...'
+2026-01-30 21:59:02 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:59:03 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:59:03 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:59:03 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:59:03 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:59:04 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:59:04 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:59:04 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:59:04 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:59:04 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:59:04 | INFO     | app.core.rag_engine:__init__:186 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:59:04 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:59:04 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:59:04 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:59:18 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-30 21:59:18 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:59:18 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:59:18 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:59:18 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:59:19 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:59:19 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:59:19 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:59:19 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:59:19 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:59:19 | INFO     | app.core.rag_engine:__init__:186 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:59:19 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:59:19 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:59:19 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:59:26 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-30 21:59:26 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-30 21:59:26 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-30 21:59:26 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-30 21:59:26 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-30 21:59:27 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-30 21:59:27 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-30 21:59:27 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-30 21:59:27 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-30 21:59:27 | INFO     | app.core.rag_engine:__init__:186 | RAG engine initialized: provider=groq, namespace=default
+2026-01-30 21:59:27 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-30 21:59:27 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-30 21:59:27 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-30 21:59:42 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-30 21:59:42 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 21:59:43 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 43 documents
+2026-01-30 21:59:51 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-30 21:59:51 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-30 21:59:51 | INFO     | app.core.retriever:retrieve:126 | Filtered out 5 low-relevance documents (threshold=0.5)
+2026-01-30 21:59:51 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'what is attention...'
+2026-01-30 22:00:14 | INFO     | app.core.rag_engine:_rewrite_query:222 | Rewrote query: 'how do people use chat gpt' -> 'How do people utilize chat models like Chat GPT, which likely employ attention mechanisms to focus on specific parts of the input data, to generate human-like responses, and what are the implications of this technology on human-computer interaction, given the underlying attention mechanism that allows models to weigh the importance of different input elements when generating output?'
+2026-01-30 22:00:14 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 22:00:14 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-30 22:00:14 | INFO     | app.core.retriever:retrieve:126 | Filtered out 8 low-relevance documents (threshold=0.5)
+2026-01-30 22:00:14 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 1 documents for query: 'How do people utilize chat models like Chat GPT, w...'
+2026-01-30 22:01:10 | INFO     | app.core.rag_engine:_rewrite_query:222 | Rewrote query: 'who is a 5 year old' -> 'What is the cognitive and linguistic profile of a typical 5-year-old child, and how do their attention mechanisms and language processing abilities compare to those of artificial intelligence models like Chat GPT, which utilize attention to generate human-like text responses?'
+2026-01-30 22:01:10 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-30 22:01:10 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-30 22:01:10 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-30 22:01:10 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is the cognitive and linguistic profile of a ...'
+2026-01-31 00:08:38 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:08:39 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:08:39 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:08:39 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:08:39 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:08:39 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:08:40 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-31 00:08:40 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:08:40 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:08:40 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:08:40 | INFO     | app.core.rag_engine:__init__:176 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:08:40 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:08:40 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:08:40 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:08:49 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:08:49 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:08:49 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:08:49 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:08:49 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:08:50 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:08:50 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-31 00:08:50 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:08:50 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:08:50 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:08:51 | INFO     | app.core.rag_engine:__init__:176 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:08:51 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:08:51 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:08:51 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:08:58 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:08:58 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:08:58 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:08:58 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:08:59 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:08:59 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-31 00:08:59 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:08:59 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:08:59 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:08:59 | INFO     | app.core.rag_engine:__init__:176 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:08:59 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:08:59 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:08:59 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:09:18 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-31 00:09:19 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:09:19 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 43 documents
+2026-01-31 00:09:27 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-31 00:09:27 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:09:27 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:09:27 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'how do you greet people...'
+2026-01-31 00:09:55 | INFO     | app.core.rag_engine:_rewrite_query:212 | Rewrote query: 'how far is moon' -> 'What is the distance from Earth to the Moon, a celestial body that is much farther away than the people we greet in our daily lives, whether it's with a handshake, a bow, or a simple "hello"?'
+2026-01-31 00:09:55 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:09:55 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:09:55 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:09:55 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is the distance from Earth to the Moon, a cel...'
+2026-01-31 00:10:10 | INFO     | app.core.rag_engine:_rewrite_query:212 | Rewrote query: 'now tell me about attention and mars' -> 'What is the concept of attention and how does it relate to human perception, particularly in the context of exploring distant celestial bodies like Mars, which is on average about 140 million miles away from Earth, a vastly greater distance than the Moon, and how do humans focus their attention on specific tasks or objects, such as greeting people, when faced with a multitude of stimuli or distractions?'
+2026-01-31 00:10:10 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:10:10 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:10:10 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:10:10 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is the concept of attention and how does it r...'
+2026-01-31 00:17:28 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:17:28 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:17:28 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:17:28 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:17:28 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:17:29 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:17:30 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-31 00:17:30 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:17:30 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:17:30 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:17:30 | INFO     | app.core.rag_engine:__init__:175 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:17:30 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:17:30 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:17:30 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:17:37 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:17:37 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:17:37 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:17:37 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:17:37 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:17:38 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=43
+2026-01-31 00:17:38 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:17:38 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:17:38 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:17:38 | INFO     | app.core.rag_engine:__init__:175 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:17:38 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:17:38 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:17:38 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:17:55 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['What is attention', 'What is Mars']
+2026-01-31 00:17:55 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-31 00:17:56 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:17:56 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 43 documents
+2026-01-31 00:18:05 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-31 00:18:05 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:05 | INFO     | app.core.retriever:retrieve:126 | Filtered out 5 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:05 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'What is attention...'
+2026-01-31 00:18:05 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:06 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:06 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:06 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is Mars...'
+2026-01-31 00:18:24 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['What was said about attention and Mars', 'What is the conversation about', 'Explain the context of the conversation']
+2026-01-31 00:18:24 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:24 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:24 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:24 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What was said about attention and Mars...'
+2026-01-31 00:18:24 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:24 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:24 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:24 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is the conversation about...'
+2026-01-31 00:18:25 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:25 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:25 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:25 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'Explain the context of the conversation...'
+2026-01-31 00:18:55 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['What is attention in the context of the provided documents', 'How does attention relate to machine learning and the Transformer architecture', 'What are the different types of attention mentioned in the documents']
+2026-01-31 00:18:56 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:56 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:56 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:56 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is attention in the context of the provided d...'
+2026-01-31 00:18:56 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:56 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:56 | INFO     | app.core.retriever:retrieve:126 | Filtered out 4 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:56 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'How does attention relate to machine learning and ...'
+2026-01-31 00:18:56 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:18:56 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:18:56 | INFO     | app.core.retriever:retrieve:126 | Filtered out 6 low-relevance documents (threshold=0.5)
+2026-01-31 00:18:56 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'What are the different types of attention mentione...'
+2026-01-31 00:19:25 | INFO     | app.api.routes.upload:upload_document:135 | Saved uploaded file: data/uploads/9a770f28_economic-research-chatgpt-usage-paper.pdf
+2026-01-31 00:19:25 | WARNING  | app.processing.ocr:__init__:39 | Tesseract not available: tesseract is not installed or it's not in your PATH. See README file for more information.. OCR will be disabled.
+2026-01-31 00:19:25 | WARNING  | app.processing.vision:__init__:55 | No API key provided. Vision processing will be disabled.
+2026-01-31 00:19:25 | INFO     | app.processing.loader:load:101 | Loading document: 9a770f28_economic-research-chatgpt-usage-paper.pdf (format: .pdf)
+2026-01-31 00:19:25 | INFO     | app.processing.loader:load:105 | Loaded 63 document(s) from 9a770f28_economic-research-chatgpt-usage-paper.pdf
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:__init__:66 | Chunker initialized: size=1000, overlap=200
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1990
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3826
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 6 chunks from text of length 4143
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3941
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3627
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2849
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2894
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2316
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2939
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2298
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2193
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1665
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1523
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1439
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2399
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 859
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2063
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3048
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1202
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2071
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2117
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 449
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 605
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1865
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 469
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3043
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 980
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2180
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2178
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 113
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1225
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3885
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1249
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 92
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 556
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1703
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 5 chunks from text of length 3394
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2476
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2658
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2165
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1024
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2074
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1610
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1695
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1436
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1387
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1202
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1260
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1389
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1778
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1303
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 462
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2587
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2375
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 133
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 144
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1959
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 141
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 949
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 633
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 494
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 439
+2026-01-31 00:19:25 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1478
+2026-01-31 00:19:25 | INFO     | app.processing.chunker:chunk_documents:125 | Created 160 total chunks from 63 documents
+2026-01-31 00:19:48 | DEBUG    | app.vectorstore.store:add_chunks:125 | Added batch 1: 100 chunks
+2026-01-31 00:20:02 | DEBUG    | app.vectorstore.store:add_chunks:125 | Added batch 2: 60 chunks
+2026-01-31 00:20:02 | INFO     | app.vectorstore.store:add_chunks:127 | Added 160 chunks to collection 'default'
+2026-01-31 00:20:02 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 203 documents
+2026-01-31 00:20:02 | INFO     | app.api.routes.upload:upload_document:170 | Indexed document: economic-research-chatgpt-usage-paper.pdf (160 chunks, 37219ms)
+2026-01-31 00:20:22 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['How do people use attention in the context of Chat GPT', 'What is the role of attention in Chat GPT functionality', 'Attention mechanisms in Chat GPT applications']
+2026-01-31 00:20:23 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:20:23 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:20:23 | INFO     | app.core.retriever:retrieve:126 | Filtered out 8 low-relevance documents (threshold=0.5)
+2026-01-31 00:20:23 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 1 documents for query: 'How do people use attention in the context of Chat...'
+2026-01-31 00:20:23 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:20:23 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:20:23 | INFO     | app.core.retriever:retrieve:126 | Filtered out 6 low-relevance documents (threshold=0.5)
+2026-01-31 00:20:23 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'What is the role of attention in Chat GPT function...'
+2026-01-31 00:20:23 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:20:24 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:20:24 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:20:24 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'Attention mechanisms in Chat GPT applications...'
+2026-01-31 00:20:51 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['What is attention in the context of artificial intelligence', 'How does attention work in machine learning models', 'What is the role of attention in deep learning architectures']
+2026-01-31 00:20:51 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:20:52 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:20:52 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:20:52 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is attention in the context of artificial int...'
+2026-01-31 00:20:52 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:20:52 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:20:52 | INFO     | app.core.retriever:retrieve:126 | Filtered out 3 low-relevance documents (threshold=0.5)
+2026-01-31 00:20:52 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'How does attention work in machine learning models...'
+2026-01-31 00:20:52 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:20:52 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:20:52 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:20:52 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What is the role of attention in deep learning arc...'
+2026-01-31 00:22:16 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:22:17 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:22:17 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:22:17 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:22:17 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:22:18 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:22:18 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=203
+2026-01-31 00:22:18 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:22:18 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:22:18 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:22:18 | INFO     | app.core.rag_engine:__init__:175 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:22:18 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:22:18 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:22:18 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:22:28 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:22:28 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:22:28 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:22:28 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:22:29 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:22:29 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=203
+2026-01-31 00:22:29 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:22:29 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:22:29 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:22:29 | INFO     | app.core.rag_engine:__init__:175 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:22:29 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:22:29 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:22:29 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:22:53 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['What is attention', 'How do people use Chat GPT']
+2026-01-31 00:22:53 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-31 00:22:54 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:22:54 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 203 documents
+2026-01-31 00:23:02 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-31 00:23:02 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:23:02 | INFO     | app.core.retriever:retrieve:126 | Filtered out 6 low-relevance documents (threshold=0.5)
+2026-01-31 00:23:02 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'What is attention...'
+2026-01-31 00:23:02 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:23:02 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:23:02 | INFO     | app.core.retriever:retrieve:126 | Filtered out 4 low-relevance documents (threshold=0.5)
+2026-01-31 00:23:02 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'How do people use Chat GPT...'
+2026-01-31 00:24:09 | INFO     | app.api.routes.upload:upload_document:135 | Saved uploaded file: data/uploads/679d39bf_L-G-0000003652-0002333748.pdf
+2026-01-31 00:24:09 | WARNING  | app.processing.ocr:__init__:39 | Tesseract not available: tesseract is not installed or it's not in your PATH. See README file for more information.. OCR will be disabled.
+2026-01-31 00:24:09 | WARNING  | app.processing.vision:__init__:55 | No API key provided. Vision processing will be disabled.
+2026-01-31 00:24:09 | INFO     | app.processing.loader:load:101 | Loading document: 679d39bf_L-G-0000003652-0002333748.pdf (format: .pdf)
+2026-01-31 00:24:10 | INFO     | app.processing.loader:load:105 | Loaded 29 document(s) from 679d39bf_L-G-0000003652-0002333748.pdf
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:__init__:66 | Chunker initialized: size=1000, overlap=200
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 19
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 496
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 142
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 732
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1377
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 960
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1896
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2948
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 665
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1972
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3005
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1201
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 889
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1906
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2513
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2077
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2958
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3031
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2751
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3015
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2644
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3027
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2978
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2941
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2849
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2910
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2693
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2962
+2026-01-31 00:24:10 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2560
+2026-01-31 00:24:10 | INFO     | app.processing.chunker:chunk_documents:125 | Created 86 total chunks from 29 documents
+2026-01-31 00:24:30 | DEBUG    | app.vectorstore.store:add_chunks:125 | Added batch 1: 86 chunks
+2026-01-31 00:24:30 | INFO     | app.vectorstore.store:add_chunks:127 | Added 86 chunks to collection 'default'
+2026-01-31 00:24:30 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 289 documents
+2026-01-31 00:24:30 | INFO     | app.api.routes.upload:upload_document:170 | Indexed document: L-G-0000003652-0002333748.pdf (86 chunks, 21105ms)
+2026-01-31 00:24:42 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['Attention in natural language processing', 'How people use ChatGPT', 'Dogs']
+2026-01-31 00:24:42 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:24:43 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:24:43 | INFO     | app.core.retriever:retrieve:126 | Filtered out 8 low-relevance documents (threshold=0.5)
+2026-01-31 00:24:43 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 1 documents for query: 'Attention in natural language processing...'
+2026-01-31 00:24:43 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:24:43 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:24:43 | INFO     | app.core.retriever:retrieve:126 | Filtered out 1 low-relevance documents (threshold=0.5)
+2026-01-31 00:24:43 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'How people use ChatGPT...'
+2026-01-31 00:24:43 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:24:43 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:24:43 | INFO     | app.core.retriever:retrieve:126 | Filtered out 2 low-relevance documents (threshold=0.5)
+2026-01-31 00:24:43 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'Dogs...'
+2026-01-31 00:25:03 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['correlation between attention and ChatGPT usage', 'correlation between ChatGPT usage and dogs', 'correlation between attention and dogs']
+2026-01-31 00:25:03 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:25:04 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:25:04 | INFO     | app.core.retriever:retrieve:126 | Filtered out 4 low-relevance documents (threshold=0.5)
+2026-01-31 00:25:04 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'correlation between attention and ChatGPT usage...'
+2026-01-31 00:25:04 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:25:04 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:25:04 | INFO     | app.core.retriever:retrieve:126 | Filtered out 8 low-relevance documents (threshold=0.5)
+2026-01-31 00:25:04 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 1 documents for query: 'correlation between ChatGPT usage and dogs...'
+2026-01-31 00:25:04 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:25:04 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:25:04 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:25:04 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'correlation between attention and dogs...'
+2026-01-31 00:26:06 | INFO     | app.core.rag_engine:_rewrite_query:213 | Decomposed queries: ['Can dogs be used to improve attention in humans', 'How do transformer attention mechanisms relate to animal behavior', 'Welfare of dogs and its correlation with human attention span']
+2026-01-31 00:26:07 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:26:07 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:26:07 | INFO     | app.core.retriever:retrieve:126 | Filtered out 5 low-relevance documents (threshold=0.5)
+2026-01-31 00:26:07 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'Can dogs be used to improve attention in humans...'
+2026-01-31 00:26:07 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:26:07 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:26:07 | INFO     | app.core.retriever:retrieve:126 | Filtered out 8 low-relevance documents (threshold=0.5)
+2026-01-31 00:26:07 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 1 documents for query: 'How do transformer attention mechanisms relate to ...'
+2026-01-31 00:26:08 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:26:08 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:26:08 | INFO     | app.core.retriever:retrieve:126 | Filtered out 5 low-relevance documents (threshold=0.5)
+2026-01-31 00:26:08 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'Welfare of dogs and its correlation with human att...'
+2026-01-31 00:28:48 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:28:49 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:28:49 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:28:49 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:28:49 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:28:50 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:28:50 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
+2026-01-31 00:28:50 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:28:50 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:28:50 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:28:50 | INFO     | app.core.rag_engine:__init__:181 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:28:50 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:28:50 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:28:50 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:29:01 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:29:01 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:29:01 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:29:01 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:29:01 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:29:02 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:29:02 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
+2026-01-31 00:29:02 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:29:02 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:29:02 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:29:02 | INFO     | app.core.rag_engine:__init__:187 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:29:02 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:29:02 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:29:02 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:29:13 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:29:13 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:29:13 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:29:13 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:29:13 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:29:13 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
+2026-01-31 00:29:13 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:29:13 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:29:13 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:29:14 | INFO     | app.core.rag_engine:__init__:187 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:29:14 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:29:14 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:29:14 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:29:30 | INFO     | app.core.rag_engine:_rewrite_query:225 | Decomposed queries: ['welfare of dogs', 'attention in transformers', 'connection between animal welfare and artificial intelligence']
+2026-01-31 00:29:30 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-31 00:29:30 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:29:31 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 289 documents
+2026-01-31 00:29:38 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-31 00:29:38 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:29:38 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'welfare of dogs...'
+2026-01-31 00:29:38 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:29:38 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:29:38 | INFO     | app.core.retriever:retrieve:126 | Filtered out 6 low-relevance documents (threshold=0.5)
+2026-01-31 00:29:38 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'attention in transformers...'
+2026-01-31 00:29:39 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:29:39 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:29:39 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:29:39 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'connection between animal welfare and artificial i...'
+2026-01-31 00:30:15 | INFO     | app.core.rag_engine:_rewrite_query:225 | Decomposed queries: ['Mars exploration', 'Mars planet facts', 'Mars colonization plans']
+2026-01-31 00:30:15 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:30:15 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:30:15 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:30:15 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'Mars exploration...'
+2026-01-31 00:30:15 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:30:15 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:30:15 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:30:15 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'Mars planet facts...'
+2026-01-31 00:30:16 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:30:16 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:30:16 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:30:16 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'Mars colonization plans...'
+2026-01-31 00:30:42 | INFO     | app.core.rag_engine:_rewrite_query:225 | Decomposed queries: ['India weather today']
+2026-01-31 00:30:43 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:30:43 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:30:43 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:30:43 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'India weather today...'
+2026-01-31 00:31:36 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:31:36 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:31:36 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:31:36 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:31:36 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:31:37 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:31:37 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
+2026-01-31 00:31:37 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:31:37 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:31:37 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:31:37 | INFO     | app.core.rag_engine:__init__:188 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:31:37 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:31:37 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:31:37 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:31:46 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:31:46 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:31:46 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:31:46 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:31:47 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:31:47 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
+2026-01-31 00:31:47 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:31:47 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:31:47 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:31:48 | INFO     | app.core.rag_engine:__init__:188 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:31:48 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:31:48 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:31:48 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 00:32:02 | INFO     | app.core.rag_engine:_rewrite_query:226 | Decomposed queries: ['India weather today']
+2026-01-31 00:32:02 | DEBUG    | app.core.memory:create_session:136 | Created session: 939f70f0-5f15-49a2-94f8-10dfa7c5938d for user: None
+2026-01-31 00:32:03 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:32:03 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 289 documents
+2026-01-31 00:32:10 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-31 00:32:11 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:32:11 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:32:11 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'India weather today...'
+2026-01-31 00:32:23 | DEBUG    | app.core.memory:create_session:136 | Created session: 4eaac6e5-5b47-4bdb-a27f-4892d94f341f for user: None
+2026-01-31 00:32:34 | INFO     | app.core.rag_engine:_rewrite_query:226 | Decomposed queries: ['dog welfare', 'canine health and well-being', 'dog care and safety']
+2026-01-31 00:32:34 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:32:35 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:32:35 | INFO     | app.core.retriever:retrieve:126 | Filtered out 3 low-relevance documents (threshold=0.5)
+2026-01-31 00:32:35 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'dog welfare...'
+2026-01-31 00:32:35 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:32:35 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:32:35 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 00:32:35 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'canine health and well-being...'
+2026-01-31 00:32:35 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 00:32:35 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 00:32:35 | INFO     | app.core.retriever:retrieve:126 | Filtered out 6 low-relevance documents (threshold=0.5)
+2026-01-31 00:32:35 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'dog care and safety...'
+2026-01-31 03:23:43 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 03:23:43 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 03:23:43 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 03:23:43 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 03:23:44 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 03:23:45 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=86
+2026-01-31 03:23:45 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 03:23:45 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 03:23:45 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 03:23:45 | INFO     | app.core.rag_engine:__init__:188 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 03:23:45 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 03:23:45 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 03:23:45 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs

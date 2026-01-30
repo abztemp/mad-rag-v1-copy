@@ -166,14 +166,10 @@ async def get_recent_metrics(limit: int = 100):
 
 # Mount static assets if they exist (for production/HF Spaces)
 # Mount static assets if they exist (for production/HF Spaces)
-# Check for frontend in sibling directory (local dev) or current directory (Docker/Deploy)
-local_frontend_dist = "../frontend/dist"
-docker_frontend_dist = "frontend/dist"
-
-if os.path.exists(docker_frontend_dist):
-    app.mount("/assets", StaticFiles(directory=f"{docker_frontend_dist}/assets"), name="assets")
-elif os.path.exists(local_frontend_dist):
-    app.mount("/assets", StaticFiles(directory=f"{local_frontend_dist}/assets"), name="assets")
+# v2: Serve single-file frontend directly from frontend/index.html
+frontend_path = "frontend/index.html"
+# In Docker, it might be copied to frontend/dist/index.html or similar, let's check both
+docker_path = "frontend/dist/index.html"
 
 # Generic catch-all to serve index.html for SPA routing
 @app.get("/{full_path:path}")
@@ -182,13 +178,16 @@ async def serve_spa(full_path: str):
     if full_path.startswith("api/"):
         return {"error": "Not Found"}
         
-    # Verify file exists
-    if os.path.exists(f"{docker_frontend_dist}/index.html"):
-            from fastapi.responses import FileResponse
-            return FileResponse(f"{docker_frontend_dist}/index.html")
-    elif os.path.exists(f"{local_frontend_dist}/index.html"):
-            from fastapi.responses import FileResponse
-            return FileResponse(f"{local_frontend_dist}/index.html")
+    # Check for file
+    from fastapi.responses import FileResponse
+    
+    if os.path.exists(frontend_path):
+        return FileResponse(frontend_path)
+    elif os.path.exists(docker_path):
+        return FileResponse(docker_path)
+    # Also check one level up if passing through from uvicorn in backend/
+    elif os.path.exists("../frontend/index.html"):
+        return FileResponse("../frontend/index.html")
             
     return {"message": "Frontend not found"}
 

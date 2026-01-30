@@ -155,6 +155,7 @@ async def chat_stream(request: ChatRequest):
             if filter_metadata is not None and len(filter_metadata) == 0:
                 filter_metadata = None
             
+            import json
             async for chunk in app_state.rag_engine.query_stream(
                 question=request.message,
                 session_id=request.session_id,
@@ -162,10 +163,18 @@ async def chat_stream(request: ChatRequest):
                 filter_metadata=filter_metadata,
                 include_history=request.include_history
             ):
-                yield {
-                    "event": "message",
-                    "data": chunk
-                }
+                if isinstance(chunk, dict):
+                    # For sources, send as JSON string
+                    yield {
+                        "event": "message",
+                        "data": json.dumps(chunk)
+                    }
+                else:
+                    # For text chunks, send as raw string
+                    yield {
+                        "event": "message",
+                        "data": chunk
+                    }
             
             # Signal completion
             yield {
