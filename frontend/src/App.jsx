@@ -19,39 +19,53 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-// --- Custom Safe Markdown Formatter (Prevents library-specific crashes) ---
+// --- Custom Safe Markdown Formatter ---
 const SafeMarkdown = ({ children, className }) => {
   if (!children || typeof children !== 'string') return null;
 
-  // Split by double newlines for paragraphs
   const paragraphs = children.split('\n\n');
 
   return (
     <div className={className}>
       {paragraphs.map((p, i) => {
-        // Simple Header Check
-        if (p.startsWith('## ')) {
-          return <h3 key={i} style={{ fontWeight: 800, margin: '1.5em 0 0.5em', color: '#1a1a1a' }}>{p.replace('## ', '')}</h3>;
+        // Headers
+        if (p.startsWith('### ')) {
+          return <h4 key={i} className="md-h4">{p.replace('### ', '')}</h4>;
         }
-        if (p.startsWith('# ')) {
-          return <h2 key={i} style={{ fontWeight: 800, margin: '1.5em 0 0.5em', color: '#1a1a1a' }}>{p.replace('# ', '')}</h2>;
+        if (p.startsWith('## ')) {
+          return <h3 key={i} className="md-h3">{p.replace('## ', '')}</h3>;
         }
 
-        // Bold Formatting
-        const parts = p.split(/(\*\*.*?\*\*)/g);
+        // Lists
+        if (p.includes('\n* ') || p.startsWith('* ')) {
+          const items = p.trim().split('\n* ').map(item => item.replace('* ', '').trim()).filter(Boolean);
+          return (
+            <ul key={i} className="md-ul">
+              {items.map((item, ii) => <li key={ii}>{renderBold(item)}</li>)}
+            </ul>
+          );
+        }
+
+        // Standard Paragraph with Bold support
         return (
-          <p key={i} style={{ margin: '1em 0', lineHeight: '1.7' }}>
-            {parts.map((part, pi) => {
-              if (part.startsWith('**') && part.endsWith('**')) {
-                return <strong key={pi} style={{ color: '#4285f4', fontWeight: 700 }}>{part.slice(2, -2)}</strong>;
-              }
-              return part;
-            })}
+          <p key={i} className="md-p">
+            {renderBold(p)}
           </p>
         );
       })}
     </div>
   );
+};
+
+// Helper for bold rendering
+const renderBold = (text) => {
+  const parts = text.split(/(\*\*.*?\*\*)/g);
+  return parts.map((part, pi) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={pi}>{part.slice(2, -2)}</strong>;
+    }
+    return part;
+  });
 };
 
 // --- Animated Gemini-Style Logo ---
@@ -60,16 +74,11 @@ const MaddyLogo = () => (
     <motion.div
       className="maddy-logo"
       animate={{
-        scale: [1, 1.05, 1],
-        rotate: [0, 2, -2, 0],
-        filter: [
-          "drop-shadow(0 0 8px rgba(99, 102, 241, 0.3))",
-          "drop-shadow(0 0 15px rgba(168, 85, 247, 0.5))",
-          "drop-shadow(0 0 8px rgba(99, 102, 241, 0.3))"
-        ]
+        scale: [1, 1.08, 1],
+        rotate: [0, 5, -5, 0],
       }}
       transition={{
-        duration: 4,
+        duration: 3,
         repeat: Infinity,
         ease: "easeInOut"
       }}
@@ -77,7 +86,7 @@ const MaddyLogo = () => (
       <img
         src="/maddy_sidebar_icon.png"
         alt="Maddy AI"
-        style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+        className="maddy-logo-img"
       />
     </motion.div>
   </div>
@@ -103,7 +112,7 @@ const Typewriter = ({ text, onComplete }) => {
         clearInterval(interval);
         if (onComplete) onComplete();
       }
-    }, 40); // Fast but visible word-by-word
+    }, 30); // Faster, snapier streaming
 
     return () => clearInterval(interval);
   }, [text]);
@@ -581,301 +590,6 @@ export default function App() {
         </button>
       )}
 
-      <style>{`
-        /* --- MADDY PREMIUM THEME --- */
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
-        .app-container.maddy-theme {
-          display: flex;
-          height: 100vh;
-          width: 100vw;
-          background: #ffffff;
-          font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-          color: #1a1a1a;
-          overflow: hidden;
-        }
-
-        /* --- LOGO ANIMATION --- */
-        .maddy-logo-container { padding: 5px; }
-        .maddy-logo {
-          width: 32px;
-          height: 32px;
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .maddy-title { font-size: 20px; font-weight: 800; background: linear-gradient(90deg, #4285f4, #9b72cb); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        /* --- SIDEBAR COMMON --- */
-        .sidebar {
-          width: 280px;
-          background: #fcfcfc;
-          border-right: 1px solid #f0f0f0;
-          display: flex;
-          flex-direction: column;
-          transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-          position: relative;
-          z-index: 50;
-        }
-        .sidebar.closed { width: 0; border: none; overflow: hidden; }
-        .doc-sidebar { border-right: none; border-left: 1px solid #f0f0f0; }
-
-        .sidebar-header {
-          height: 80px;
-          padding: 0 20px;
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-        .logo-text { flex-grow: 1; }
-        .logo-text span { font-size: 10px; color: #a1a1a1; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
-
-        .collapse-btn { width: 32px; height: 32px; border-radius: 8px; border: none; background: #f0f0f0; color: #666; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-        .collapse-btn:hover { background: #e5e5e5; }
-
-        .sidebar-action { padding: 0 20px 20px; }
-        .new-chat-btn, .upload-btn {
-          width: 100%;
-          height: 48px;
-          border-radius: 14px;
-          border: 1px solid #e0e0e0;
-          background: white;
-          color: #1a1a1a;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          font-weight: 600;
-          font-size: 14px;
-          cursor: pointer;
-          transition: all 0.2s;
-          box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-        }
-        .new-chat-btn:hover, .upload-btn:hover { border-color: #9b72cb; color: #9b72cb; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(155, 114, 203, 0.1); }
-
-        .nav-section { padding: 10px 10px; display: flex; flex-direction: column; overflow: hidden; }
-        .nav-section.grow { flex-grow: 1; }
-        .section-title { font-size: 11px; font-weight: 800; color: #b1b1b1; text-transform: uppercase; padding: 0 15px 10px; }
-
-        /* --- THREADS (LEFT) --- */
-        .threads-container { overflow-y: auto; flex-grow: 1; padding: 0 10px; }
-        .thread-item {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 12px 14px;
-          border-radius: 12px;
-          cursor: pointer;
-          transition: all 0.2s;
-          color: #555;
-          margin-bottom: 2px;
-        }
-        .thread-item:hover { background: #f5f5f5; color: #1a1a1a; }
-        .thread-item.active { background: #eef2ff; color: #4338ca; }
-        .thread-icon { opacity: 0.5; }
-        .thread-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; }
-        
-        .rename-input {
-          background: transparent;
-          border: 1px solid #6366f1;
-          color: white;
-          border-radius: 4px;
-          padding: 2px 4px;
-          font-size: 0.85rem;
-          width: 100%;
-          outline: none;
-        }
-
-        .thread-actions {
-          display: flex;
-          gap: 4px;
-          opacity: 0;
-          transition: opacity 0.2s;
-        }
-        .thread-item:hover .thread-actions, .thread-item.active .thread-actions {
-          opacity: 1;
-        }
-        .action-btn {
-          padding: 4px;
-          border-radius: 4px;
-          color: #94a3b8;
-          background: transparent;
-          transition: all 0.2s;
-        }
-        .action-btn:hover { background: #e2e8f0; }
-        .action-btn.rename:hover { color: #4338ca; }
-        .action-btn.delete:hover { color: #ef4444; background: #fee2e2; }
-        .action-btn.delete.confirm-danger {
-          background: #450a0a;
-          color: #fca5a5;
-          width: auto;
-          padding: 2px 6px;
-        }
-
-        .sidebar-action { padding: 1.5rem 1rem; }
-
-        /* --- DOCUMENTS (RIGHT) --- */
-        .docs-list { overflow-y: auto; flex-grow: 1; padding: 0 10px; }
-        .doc-card {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 10px;
-          background: white;
-          border: 1px solid #f0f0f0;
-          border-radius: 12px;
-          margin-bottom: 8px;
-          transition: all 0.2s;
-        }
-        .doc-card:hover { border-color: #d0d0d0; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
-        .doc-type-icon { width: 32px; height: 32px; background: #f8f8f8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #888; }
-        .doc-detail { overflow: hidden; }
-        .doc-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .doc-meta { font-size: 10px; color: #a1a1a1; }
-
-        /* --- CHAT MAIN --- */
-        .chat-main {
-          flex-grow: 1;
-          display: flex;
-          flex-direction: column;
-          background: white;
-          max-width: 1000px;
-          margin: 0 auto;
-          width: 100%;
-          border-radius: 20px;
-        }
-
-        .chat-top-bar {
-          height: 80px;
-          padding: 0 40px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          border-bottom: 1px solid #f8f8f8;
-        }
-        .status-badge { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: #666; background: #f9f9f9; padding: 6px 12px; border-radius: 20px; }
-        .pulse { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; animation: pulse-anim 2s infinite; }
-        @keyframes pulse-anim { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-        .center-branding { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #c0c0c0; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; }
-
-        .messages-viewport { flex-grow: 1; overflow-y: auto; padding: 40px 0; }
-        .message-list-container { max-width: 800px; margin: 0 auto; width: 100%; padding: 0 24px; }
-
-        .msg-row { margin-bottom: 40px; display: flex; flex-direction: column; }
-        .msg-row.user { align-items: flex-end; }
-        
-        .msg-box { max-width: 90%; width: 100%; }
-        .user .msg-content { 
-          background: #f4f4f4; 
-          padding: 16px 24px; 
-          border-radius: 24px; 
-          border-bottom-right-radius: 4px;
-          font-size: 15px;
-          color: #1a1a1a;
-          display: inline-block;
-          float: right;
-        }
-        
-        .assistant .msg-content { font-size: 16px; line-height: 1.7; color: #1a1a1a; }
-        .markdown-content h1, .markdown-content h2, .markdown-content h3 { margin: 1.5em 0 0.5em; font-weight: 800; }
-        .markdown-content p { margin: 1em 0; }
-        .markdown-content strong { color: #4285f4; font-weight: 700; }
-
-        .msg-sources { margin-top: 24px; padding-top: 24px; border-top: 1px solid #f0f0f0; }
-        .sources-header { font-size: 11px; font-weight: 800; color: #a1a1a1; text-transform: uppercase; margin-bottom: 12px; }
-        .sources-grid { display: flex; flex-wrap: wrap; gap: 8px; }
-        .source-card { 
-          display: flex; 
-          align-items: center; 
-          gap: 8px; 
-          padding: 6px 12px; 
-          background: #fdfdfd; 
-          border: 1px solid #eeeeee; 
-          border-radius: 8px; 
-          font-size: 11px; 
-          font-weight: 700; 
-          color: #666;
-        }
-
-        .thinking-bubble { display: flex; gap: 5px; padding: 10px 0; }
-        .thinking-bubble span { width: 6px; height: 6px; background: #ddd; border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
-        .thinking-bubble span:nth-child(1) { animation-delay: -0.32s; }
-        .thinking-bubble span:nth-child(2) { animation-delay: -0.16s; }
-        @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1.0); } }
-
-        /* --- INPUT --- */
-        .input-panel { padding: 20px 40px 40px; background: white; }
-        .input-box-wrapper { 
-          max-width: 800px; 
-          margin: 0 auto; 
-          background: #f7f7f7; 
-          border-radius: 24px; 
-          padding: 10px 10px 10px 24px; 
-          display: flex; 
-          align-items: center;
-          transition: all 0.2s;
-          border: 1px solid transparent;
-        }
-        .input-box-wrapper:focus-within { background: white; border-color: #9b72cb; box-shadow: 0 10px 30px rgba(155, 114, 203, 0.1); }
-        
-        .input-box-wrapper textarea {
-          flex-grow: 1;
-          background: transparent;
-          border: none;
-          outline: none;
-          font-family: inherit;
-          font-size: 15px;
-          height: 24px;
-          resize: none;
-          padding: 4px 0;
-        }
-
-        .send-btn { 
-          width: 40px; 
-          height: 40px; 
-          background: #1a1a1a; 
-          color: white; 
-          border: none; 
-          border-radius: 12px; 
-          display: flex; 
-          align-items: center; 
-          justify-content: center; 
-          cursor: pointer;
-          transition: all 0.2s;
-        }
-        .send-btn:hover:not(:disabled) { transform: scale(1.05); background: #9b72cb; }
-        .send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-
-        .input-hint { text-align: center; font-size: 11px; color: #b1b1b1; margin-top: 12px; }
-
-        /* --- EXTRAS --- */
-        .expand-trigger {
-          position: absolute;
-          top: 80px;
-          width: 32px;
-          height: 32px;
-          background: #f7f7f7;
-          border: 1px solid #f0f0f0;
-          border-radius: 50%;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          z-index: 1000;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-        }
-        .expand-trigger.left { left: 10px; }
-        .expand-trigger.right { right: 10px; }
-
-        .scroll-nice::-webkit-scrollbar { width: 4px; }
-        .scroll-nice::-webkit-scrollbar-thumb { background: #e8e8e8; border-radius: 10px; }
-        .scroll-nice::-webkit-scrollbar-thumb:hover { background: #d0d0d0; }
-
-        .animate-spin { animation: spin 1s linear infinite; }
-        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-      `}</style>
     </div>
   );
 }
