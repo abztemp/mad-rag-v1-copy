@@ -1,0 +1,286 @@
+================================================================================
+                     MAD RAG - HOW IT ALL WORKS
+================================================================================
+
+
+WHAT IS THIS PROJECT?
+---------------------
+This is a "RAG Chatbot" - a smart AI assistant that can read your documents 
+(PDFs, Word files, images, etc.) and answer questions about them. 
+
+Think of it like having a super-smart assistant who:
+1. Reads all your documents
+2. Remembers everything in them
+3. Answers your questions based on what's in those documents
+
+
+WHAT DOES "RAG" MEAN?
+---------------------
+RAG stands for "Retrieval-Augmented Generation"
+
+Let's break that down:
+- RETRIEVAL = Finding relevant information from your documents
+- AUGMENTED = Adding/enhancing 
+- GENERATION = Creating an answer using AI
+
+In simple terms: When you ask a question, the system first FINDS the relevant 
+parts of your documents, then uses that information to GENERATE a helpful answer.
+
+
+================================================================================
+                         THE SIMPLE FLOW
+================================================================================
+
+Here's what happens step by step:
+
+STEP 1: UPLOAD YOUR DOCUMENTS
+-----------------------------
+You upload a PDF, Word doc, text file, or even an image.
+The system reads and extracts all the text from it.
+
+
+STEP 2: BREAKING INTO CHUNKS
+----------------------------
+Your document gets split into smaller pieces called "chunks" 
+(about 1000 characters each, like paragraphs).
+
+Why? Because when you ask a question later, we don't want to search 
+through a 100-page document - we want to find the specific paragraph 
+that has your answer.
+
+
+STEP 3: CREATING EMBEDDINGS (The Magic Part)
+--------------------------------------------
+Each chunk of text gets converted into a list of numbers called an "embedding".
+
+Imagine every piece of text gets a unique "fingerprint" of ~768 numbers. 
+Similar texts have similar fingerprints. This is how the AI understands 
+what different texts MEAN, not just what words they contain.
+
+Example:
+- "The cat sat on the mat" → [0.23, 0.45, 0.12, ...]
+- "A feline rested on the rug" → [0.21, 0.44, 0.11, ...]  ← Very similar!
+- "Stock prices rose today" → [0.89, 0.11, 0.73, ...]     ← Completely different
+
+
+STEP 4: STORING IN VECTOR DATABASE
+-----------------------------------
+All these embeddings (number lists) get stored in a special database called 
+ChromaDB. Think of it like a super-smart filing cabinet that can find 
+similar things instantly.
+
+
+STEP 5: YOU ASK A QUESTION
+--------------------------
+Now you type: "What does the document say about transformers?"
+
+
+STEP 6: FINDING RELEVANT CHUNKS (Hybrid Search)
+------------------------------------------------
+The system does TWO types of searches:
+
+  a) SEMANTIC SEARCH (70% weight):
+     - Your question gets converted to an embedding
+     - Finds chunks with similar meaning, even if they use different words
+     - "What is attention mechanism?" would find text about 
+       "the attention layer processes tokens"
+  
+  b) KEYWORD SEARCH (30% weight):
+     - Traditional word matching using BM25 algorithm
+     - Finds chunks that contain the exact words you used
+
+The results are combined using "Reciprocal Rank Fusion" - 
+basically a smart way to merge both search results.
+
+
+STEP 7: RE-RANKING (Quality Control)
+-------------------------------------
+The top results get re-checked by a special model that compares 
+your exact question with each result. This ensures the most 
+relevant information rises to the top.
+
+
+STEP 8: GENERATING THE ANSWER
+-----------------------------
+The top 3 most relevant chunks get sent to the AI language model 
+along with your question. The AI reads them and writes a helpful 
+answer in natural language.
+
+
+STEP 9: SHOWING SOURCES
+-----------------------
+The answer includes citations - exactly which documents and pages 
+the information came from. So you can verify the answer yourself!
+
+
+================================================================================
+                      APIS AND MODELS USED
+================================================================================
+
+This project uses 3 different AI provider APIs. You only need ONE of them 
+to work for chat, plus one for embeddings.
+
+
+1. GROQ API (For Chat/Answers) - RECOMMENDED
+---------------------------------------------
+   Model: llama-3.3-70b-versatile
+
+   What it does: Generates the final answer to your questions
+   
+   Why Groq? 
+   - SUPER FAST (300+ tokens per second)
+   - Uses Meta's Llama 3.3 model (70 billion parameters)
+   - Free tier available
+   - Great for quick responses
+
+   This is the default provider in the project.
+
+
+2. GOOGLE GEMINI API (For Embeddings + Optional Chat)
+------------------------------------------------------
+   Embedding Model: gemini-embedding-001
+   Chat Model: gemini-2.0-flash (if used for chat)
+   Vision Model: gemini-1.5-flash (for reading images)
+
+   What it does: 
+   - Creates embeddings for your documents (PRIMARY USE)
+   - Can also generate answers if you switch providers
+   - Reads text from images (OCR)
+
+   Why Gemini for embeddings?
+   - FREE to use
+   - High quality 768-dimension embeddings
+   - Fast and reliable
+
+
+3. OPENAI API (Alternative Option)
+----------------------------------
+   Embedding Model: text-embedding-3-small
+   Chat Model: gpt-4o-mini
+
+   What it does: Same as above, but using OpenAI's models
+   
+   Not the default because:
+   - Costs money (pay per use)
+   - Slightly slower than Groq for chat
+
+
+================================================================================
+                    WHAT MODELS ARE ACTUALLY USED?
+================================================================================
+
+DEFAULT SETUP:
+--------------
+  • For creating embeddings → Gemini (gemini-embedding-001)        [FREE]
+  • For answering questions → Groq (llama-3.3-70b-versatile)       [FREE]
+  • For reading images      → Gemini Vision (gemini-1.5-flash)     [FREE]
+
+So with the default setup, everything is FREE!
+
+
+OTHER MODELS IN THE PROJECT:
+----------------------------
+  • BM25: A keyword search algorithm (runs locally, no API needed)
+  • Cross-Encoder: For re-ranking results (runs locally)
+
+
+================================================================================
+                    THE TECH STACK EXPLAINED
+================================================================================
+
+BACKEND:
+--------
+  • Python - The programming language
+  • FastAPI - A web framework that handles your requests
+  • Uvicorn - The server that runs the application
+
+
+DATABASE:
+---------
+  • ChromaDB - A vector database that stores embeddings
+             - Runs locally on your machine
+             - Data stored in: ./data/vectordb/
+
+
+FILE PROCESSING:
+----------------
+  • PyPDF2 - Reads PDF files
+  • python-docx - Reads Word documents  
+  • openpyxl - Reads Excel files
+  • python-pptx - Reads PowerPoint files
+  • Pillow - Handles images
+
+
+AI/ML:
+------
+  • LangChain - Helps connect everything together
+  • Sentence-Transformers - For the re-ranking model
+  • Various API libraries (openai, google-generativeai, groq)
+
+
+================================================================================
+                      FOLDER STRUCTURE
+================================================================================
+
+mad-rag-v0/
+│
+├── app/                      # Main application code
+│   ├── api/                  # API endpoints (URLs you can call)
+│   ├── core/                 # Core logic
+│   │   ├── rag_engine.py     # Main brain - orchestrates everything
+│   │   ├── retriever.py      # Finds relevant documents
+│   │   └── memory.py         # Remembers conversation history
+│   ├── processing/           # Document processing
+│   └── vectorstore/          # Embedding and database code
+│
+├── data/                     # Your data
+│   ├── uploads/              # Uploaded files stored here
+│   └── vectordb/             # ChromaDB database files
+│
+├── .env                      # Your API keys (KEEP SECRET!)
+├── .env.example              # Template for API keys
+└── requirements.txt          # Python packages needed
+
+
+================================================================================
+                      HOW TO USE IT
+================================================================================
+
+1. Set up your API keys in the .env file:
+   - GROQ_API_KEY=your_key_here
+   - GEMINI_API_KEY=your_key_here
+
+2. Start the server:
+   ./venv/bin/python -m uvicorn app.main:app --reload
+
+3. Open in browser:
+   http://localhost:8000
+
+4. Upload your documents
+
+5. Start asking questions!
+
+
+================================================================================
+                      THE SMART FEATURES
+================================================================================
+
+1. CONVERSATION MEMORY
+   - Remembers what you talked about
+   - You can ask follow-up questions like "Tell me more about that"
+
+2. MULTI-FORMAT SUPPORT
+   - PDF, Word, Excel, PowerPoint, Text, Markdown, CSV
+   - Even images! (It can read text from images)
+
+3. CITATION/SOURCES
+   - Every answer shows where the information came from
+   - You can verify the AI's answer
+
+4. STREAMING RESPONSES
+   - Answers appear word by word (like ChatGPT)
+   - You don't have to wait for the full answer
+
+5. HYBRID SEARCH
+   - Combines meaning-based search with keyword search
+   - Better results than either method alone

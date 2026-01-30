@@ -1,0 +1,603 @@
+================================================================================
+HOW YOUR RAG CHATBOT APPLICATION WORKS - COMPLETE GUIDE
+================================================================================
+
+Table of Contents:
+1. What is RAG?
+2. How Your App Starts (main.py Explained)
+3. The Request Flow (What Happens When Someone Uses Your App)
+4. Key Components Explained
+5. File Structure & What Each Part Does
+6. Summary & Architecture Diagram
+
+================================================================================
+1. WHAT IS RAG?
+================================================================================
+
+RAG = Retrieval-Augmented Generation
+
+Think of it like this:
+- Normal AI: "Hi, I'm ChatGPT. I know things from my training data."
+- RAG AI: "Hi, I'm your RAG bot. I read YOUR documents, then answer based on 
+           what I found in them."
+
+Your app helps businesses use their own documents (PDFs, Word docs, etc.) to:
+- Upload documents → Store them in a searchable database → Answer questions about them
+
+Real-world example:
+- You upload your company's employee handbook
+- Someone asks: "What's our vacation policy?"
+- Your RAG bot searches the handbook, finds the answer, and quotes it back
+
+================================================================================
+2. HOW YOUR APP STARTS (main.py Explained)
+================================================================================
+
+When you run: `python -m app.main` or `uvicorn app.main:app`
+
+Here's what happens step-by-step:
+
+STEP 1: IMPORTS (Lines 7-16)
+────────────────────────────
+The app imports libraries and components it needs:
+
+    from fastapi import FastAPI                    ← Web framework (handles HTTP requests)
+    from app.config import get_settings            ← Fetches from config.py (API keys, settings)
+    from app.api.dependencies import init_app_state ← Fetches from dependencies.py (shared tools)
+    from app.api.routes import upload, chat, health ← Imports route handlers (where URLs are handled)
+    from app.api.middleware import MetricsMiddleware ← Fetches middleware from middleware.py
+
+WHAT EACH IMPORT DOES:
+- FastAPI: Web framework that listens for HTTP requests (GET, POST)
+- config.get_settings: Reads environment variables and .env file for API keys
+- init_app_state: Prepares shared objects (database connections, LLM clients)
+- Routes (upload, chat, health): Define what happens at specific URLs
+- MetricsMiddleware: Tracks performance metrics (request times, success rates)
+
+
+STEP 2: LIFESPAN FUNCTION (Lines 19-39)
+────────────────────────────────────────
+This is the "startup and shutdown" code.
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        
+        # STARTUP (before the app starts serving requests)
+        setup_logging()                    ← Create logger for debugging
+        logger.info("Starting...")         ← Print to console/logs
+        settings = get_settings()          ← Load config from .env file
+        init_app_state(...)                ← Create the RAG engine, vector database, etc.
+        
+        yield  ← This is where requests come in and are handled
+        
+        # SHUTDOWN (when the app is stopped)
+        logger.info("Shutting down...")    ← Print message
+        # Close database connections, save state, etc.
+
+Timeline visualization:
+    1. Python runs your app
+    2. Everything before `yield` runs (STARTUP)
+    3. App is ready to accept requests
+    4. You make requests to it
+    5. When you stop the app (Ctrl+C), code after `yield` runs (SHUTDOWN)
+
+
+STEP 3: CREATE THE APP OBJECT (Lines 45-66)
+─────────────────────────────────────────────
+    app = FastAPI(
+        title="Enterprise RAG Chatbot API",
+        description="...",
+        version="0.1.0",
+        lifespan=lifespan,  ← Use the startup/shutdown code above
+        docs_url="/docs"
+    )
+
+This creates the main application object that handles all requests.
+It's like creating a restaurant, and now you need to set up the rules.
+
+
+STEP 4: CONFIGURE CORS MIDDLEWARE (Lines 71-80)
+────────────────────────────────────────────────
+    settings = get_settings()
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins_list,
+        ...
+    )
+
+CORS = Cross-Origin Resource Sharing
+
+What it means in layman's terms:
+- Your app runs on domain A (e.g., example.com:8000)
+- Frontend runs on domain B (e.g., frontend.example.com)
+- Without CORS, domain B can't talk to domain A (browser blocks it)
+- With CORS configured, domain B CAN talk to domain A
+
+The code says: "Allow requests from these approved domains"
+(You set these in the .env file)
+
+
+STEP 5: ADD METRICS MIDDLEWARE (Line 82)
+──────────────────────────────────────────
+    app.add_middleware(MetricsMiddleware)
+
+Every time someone makes a request, this middleware:
+- Records: What endpoint? How long did it take? Success or error?
+- Stores: Data for analyzing performance
+
+MIDDLEWARE = Code that runs on EVERY request, like a checkpoint
+
+
+STEP 6: REGISTER ROUTES (Lines 87-100)
+───────────────────────────────────────
+Routes = URLs your app responds to
+
+    app.include_router(upload.router, prefix="/api/v1")
+    app.include_router(chat.router, prefix="/api/v1")
+    app.include_router(health.router, prefix="/api/v1")
+
+This tells FastAPI: "When someone calls /api/v1/upload, use the code in upload.py"
+
+Think of routes like street addresses:
+- /api/v1/upload    → Street 1: Upload documents
+- /api/v1/chat      → Street 2: Ask questions
+- /api/v1/health    → Street 3: Check if app is alive
+
+
+STEP 7: CREATE ENDPOINTS (Lines 104-140)
+──────────────────────────────────────────
+    @app.get("/")
+    async def root():
+        return {
+            "name": "Enterprise RAG Chatbot API",
+            "docs": "/docs",
+            ...
+        }
+
+This creates a URL at "/" that returns JSON info about your app.
+
+@app.get = Listen for GET requests at this URL
+async = Handle this asynchronously (handle multiple requests at same time)
+
+
+STEP 8: RUN THE APP (Lines 145-154)
+────────────────────────────────────
+    if __name__ == "__main__":
+        import uvicorn
+        uvicorn.run(
+            "app.main:app",
+            host="0.0.0.0",      ← Listen on all network interfaces
+            port=8000,           ← Use port 8000
+            reload=settings.debug ← Auto-reload on file changes (if debug=True)
+        )
+
+This starts the web server.
+
+
+================================================================================
+3. THE REQUEST FLOW - WHAT HAPPENS WHEN SOMEONE USES YOUR APP
+================================================================================
+
+SCENARIO 1: UPLOADING A DOCUMENT
+═════════════════════════════════
+
+User Action: POST /api/v1/upload with a PDF file
+
+Flow:
+  1. Request comes to main.py → router matches the path
+  2. Routes to upload.py (from app/api/routes/upload.py)
+  3. upload.py code:
+     
+     a. Saves the file to disk at ./data/uploads/
+     
+     b. Loads the document:
+        - DocumentLoader (from app/processing/loader.py) reads the PDF
+        - Converts PDF → text
+        - If it's an image, uses OCR (from app/processing/ocr.py)
+          to extract text from image
+     
+     c. Chunks the text:
+        - TextChunker (from app/processing/chunker.py) splits text 
+          into pieces of 1000 characters
+        - Overlap = 200 characters (to keep context between chunks)
+        - Example:
+          "The employee handbook states... [chunk 1: 1000 chars]
+           handbook states that vacation... [chunk 2: 1000 chars, overlaps by 200]"
+     
+     d. Creates embeddings:
+        - EmbeddingGenerator (from app/vectorstore/embeddings.py)
+        - Converts each text chunk to numbers (vectors)
+        - Example: "What is AI?" → [0.12, -0.45, 0.89, 0.23, ...]
+        - Why vectors? They let you do math on text!
+        
+     e. Stores in vector database:
+        - VectorStore (from app/vectorstore/store.py)
+        - Saves: chunk text + vector + metadata (filename, page #)
+        - Uses Chroma (a vector database in ./data/vectordb/)
+  
+  4. Returns to user: "Uploaded successfully! 523 chunks created"
+
+
+SCENARIO 2: ASKING A QUESTION
+══════════════════════════════
+
+User Action: POST /api/v1/chat with {"message": "What is the vacation policy?"}
+
+Flow:
+  1. Request comes to main.py → router matches the path
+  2. Routes to chat.py (from app/api/routes/chat.py)
+  3. chat.py code calls RAG engine (from app/core/rag_engine.py)
+  
+  4. RAG engine does this:
+  
+     STEP A: Retrieve relevant chunks
+     ──────────────────────────────
+     - User question: "What is the vacation policy?"
+     - Convert question to vector: [0.14, -0.42, 0.91, ...]
+     - Search vector database: "Find 5 chunks most similar to this vector"
+     - Vector similarity = comparing which numbers are close
+     - Returns: Top 5 chunks about vacation policy
+     
+     STEP B: Prepare the prompt for LLM
+     ──────────────────────────────────
+     - Takes the retrieved chunks
+     - Takes conversation history (if same session)
+     - Creates a prompt for the LLM:
+     
+     """
+     You are a helpful AI assistant.
+     Answer based ONLY on this context:
+     
+     [Context chunk 1]
+     [Context chunk 2]
+     [Context chunk 3]
+     
+     Question: What is the vacation policy?
+     """
+     
+     STEP C: Call the LLM (Language Model)
+     ──────────────────────────────────
+     - Configuration says: use Groq LLM (configured in .env)
+     - Groq API endpoint: Call with the prompt
+     - LLM reads the context, generates answer
+     - Returns: "Employees get 20 days of vacation..."
+     
+     STEP D: Extract sources
+     ───────────────────────
+     - Records which chunks were used
+     - Returns: [Source: employee_handbook.pdf, Page 5]
+     
+     STEP E: Store in memory (optional)
+     ──────────────────────────
+     - ConversationMemory (from app/core/memory.py)
+     - Stores: Q&A for this session_id
+     - Allows follow-up: "How many sick days?" 
+       → Uses previous context
+  
+  5. Returns to user:
+     {
+       "answer": "Employees get 20 days vacation...",
+       "sources": [{
+         "filename": "employee_handbook.pdf",
+         "page": 5,
+         "relevance_score": 0.92
+       }]
+     }
+
+
+================================================================================
+4. KEY COMPONENTS EXPLAINED (FILES & FOLDERS)
+================================================================================
+
+app/
+  config.py
+    What: Reads .env file and environment variables
+    How it fetches from other files: None (it's the SOURCE of settings)
+    Example settings:
+      - OPENAI_API_KEY = "sk-..."
+      - LLM_PROVIDER = "groq"
+      - CHUNK_SIZE = 1000
+      - MAX_FILE_SIZE_MB = 50
+    How other files use it: Every file imports `from app.config import get_settings`
+    
+  main.py
+    What: Entry point, creates FastAPI app, sets up routes
+    Fetches from:
+      - app.config.get_settings() → Load API keys and settings
+      - app.api.dependencies.init_app_state() → Initialize RAG engine
+      - app.api.routes.{upload,chat,health,metrics} → Define URLs
+      - app.api.middleware.MetricsMiddleware → Track performance
+      - app.core.metrics.get_metrics_collector() → Get performance data
+      - app.utils.logger → Log messages
+    
+  api/
+    routes/
+      upload.py
+        What: Handles /api/v1/upload endpoint
+        Fetches from:
+          - app.config → Get max file size, allowed extensions
+          - app.api.dependencies → Get RAG engine
+          - app.processing.loader → Load documents (PDFs, DOCX, etc.)
+          - app.processing.chunker → Split text into chunks
+          - app.processing.ocr → Extract text from images
+          - app.vectorstore.store → Save chunks to vector database
+        
+      chat.py
+        What: Handles /api/v1/chat endpoint
+        Fetches from:
+          - app.core.rag_engine → Query and generate answers
+          - app.core.memory → Get conversation history
+          - app.api.dependencies → Get app state
+      
+      health.py
+        What: Handles /api/v1/health endpoint
+        Fetches from:
+          - app.vectorstore.store → Check if vector DB is alive
+      
+      metrics.py
+        What: Handles /metrics endpoint
+        Fetches from:
+          - app.core.metrics → Get performance statistics
+    
+    dependencies.py
+      What: Shared instances of components
+      Like a "factory" that creates:
+        - EmbeddingGenerator (converts text to vectors)
+        - VectorStore (database of chunks)
+        - RAGEngine (the main brain)
+        - ConversationMemory (stores chat history)
+        - DocumentLoader, TextChunker, OCRProcessor, etc.
+      Why needed? So each request reuses the same objects,
+                  not create new ones every time (saves memory/time)
+      
+      Example:
+        First request: Creates RAGEngine (takes 2 seconds)
+        Second request: Reuses same RAGEngine (instant)
+    
+    middleware.py
+      What: Code that runs on EVERY request
+      Fetches from:
+        - app.core.metrics → Record request metrics
+      What it does:
+        - Start timer
+        - Run the actual request
+        - Stop timer
+        - Record: endpoint, time, success/error
+
+  core/
+    rag_engine.py
+      What: The main AI brain
+      Fetches from:
+        - app.config → Get LLM provider (OpenAI/Groq/Gemini), model names
+        - app.core.retriever → Retrieve relevant chunks
+        - app.core.memory → Get conversation history
+        - app.vectorstore.store → Search vector database
+        - OpenAI/Groq/Gemini API → Call the LLM
+      Steps:
+        1. User asks a question
+        2. Search vector database for related chunks
+        3. Build prompt with context
+        4. Call LLM API
+        5. LLM generates answer
+        6. Return answer + sources
+    
+    retriever.py
+      What: Retrieves relevant chunks from vector database
+      Fetches from:
+        - app.vectorstore.store → Query vectors
+      Does two types of search:
+        - Semantic: "Find chunks similar to my question" (vector similarity)
+        - Keyword: "Find chunks containing these words" (BM25 algorithm)
+      Returns: Top chunks by relevance
+    
+    memory.py
+      What: Stores conversation history
+      Data structure:
+        {
+          "session_123": [
+            {"role": "user", "content": "What is vacation policy?"},
+            {"role": "assistant", "content": "20 days vacation..."},
+            {"role": "user", "content": "What about sick days?"}
+          ]
+        }
+      Used for: Follow-up questions in same conversation
+    
+    metrics.py
+      What: Tracks performance statistics
+      Stores:
+        - Total requests
+        - Average response time
+        - Errors
+        - LLM tokens used
+        - Document chunks retrieved
+      Used for: Monitoring app health, debugging slowness
+
+  processing/
+    loader.py
+      What: Reads different file types
+      Supports: PDF, DOCX, PPTX, XLSX, images, text
+      Example: loader.load_pdf("file.pdf") → returns extracted text
+    
+    chunker.py
+      What: Splits text into manageable pieces
+      Example:
+        Input: "The employee handbook has 50 pages of text..."
+        Output: [{text: "The employee handbook has...", id: 1},
+                 {text: "...pages of text...", id: 2}]
+      Why: LLMs can't process huge amounts of text at once
+    
+    ocr.py
+      What: Extracts text from images
+      Uses: Tesseract (external tool)
+      Example: ocr.extract("invoice.png") → "Invoice #12345, Date: Jan 1, 2024"
+    
+    vision.py
+      What: Analyzes images using AI (optional advanced feature)
+      Uses: Google Vision API
+      Example: Describe what's in a chart or diagram
+
+  vectorstore/
+    store.py
+      What: The vector database interface
+      What it does:
+        - Add: Store new chunks and their vectors
+        - Search: Find chunks similar to a query vector
+        - Delete: Remove chunks
+      Uses: Chroma database (stored at ./data/vectordb/chroma.sqlite3)
+    
+    embeddings.py
+      What: Converts text to vectors (numbers)
+      Uses: Google Gemini embedding model (free)
+      Example:
+        Input: "What is the capital of France?"
+        Output: [0.12, -0.45, 0.89, 0.23, -0.67, ...]
+        Output: [0.14, -0.42, 0.91, 0.21, -0.70, ...]  ← Similar query
+      Why similar? Both are asking about capital cities, so vectors are close
+
+  utils/
+    logger.py
+      What: Logging (printing info to console/file)
+      Uses: loguru library
+      Examples:
+        logger.info("Starting app")
+        logger.error("LLM API failed")
+        logger.debug("Retrieved 5 chunks")
+
+data/
+  uploads/
+    What: Where uploaded files are saved temporarily
+    Example: "vaccine_guidelines.pdf" → ./data/uploads/vaccine_guidelines.pdf
+  
+  vectordb/
+    What: Where Chroma stores the vector database
+    Contains: Actual embeddings and metadata
+    File: chroma.sqlite3 (SQLite database)
+
+logs/
+  What: Application logs (debugging information)
+
+static/
+  What: Frontend files (if any)
+
+tests/
+  What: Automated tests
+  Files:
+    test_api.py → Test the API endpoints
+    test_processing.py → Test document processing
+    test_retrieval.py → Test retrieval accuracy
+
+
+================================================================================
+5. HOW IT ALL CONNECTS - VISUAL FLOW
+================================================================================
+
+UPLOAD DOCUMENT:
+────────────────
+User uploads PDF
+    ↓
+main.py routes to upload.py
+    ↓
+upload.py uses:
+  • config.py → Get max file size
+  • loader.py → Read PDF
+  • chunker.py → Split into chunks
+  • embeddings.py → Convert chunks to vectors
+  • store.py → Save to ./data/vectordb/
+    ↓
+Database now has: {chunk_text, vector, metadata}
+
+
+ASK A QUESTION:
+───────────────
+User asks question
+    ↓
+main.py routes to chat.py
+    ↓
+chat.py uses:
+  • rag_engine.py → Main orchestrator
+    ├─ embeddings.py → Convert question to vector
+    ├─ retriever.py → Search vectors in store.py
+    ├─ memory.py → Get conversation history
+    ├─ Calls LLM (Groq/OpenAI/Gemini) → Generate answer
+    └─ Returns: {answer, sources}
+    ↓
+Response sent to user
+
+
+================================================================================
+6. WHAT HAPPENS WHEN YOU DEPLOY TO RENDER
+================================================================================
+
+1. You push code to GitHub
+2. Render clones your code
+3. Dockerfile is used to build the app:
+   - Installs Python 3.11
+   - Installs system tools (Tesseract for OCR)
+   - Installs Python packages (fastapi, chroma, etc.)
+   - Sets working directory to /app
+   - Runs: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+4. App starts and is available at: yourapp.onrender.com
+
+5. Persistent disk at /app/data:
+   - Vector database stays after restart
+   - Uploaded files persist
+
+
+================================================================================
+7. ENVIRONMENT VARIABLES (.env file)
+================================================================================
+
+You need to create a .env file with:
+
+# LLM Configuration
+LLM_PROVIDER=groq          # Which LLM to use
+GROQ_API_KEY=gsk_...       # Groq API key
+OPENAI_API_KEY=sk_...      # (optional) OpenAI key
+GEMINI_API_KEY=ai_...      # (optional) Google key
+
+# LLM Settings
+LLM_MODEL=llama-3.3-70b-versatile
+EMBEDDING_MODEL=gemini-embedding-001
+LLM_TEMPERATURE=0.1        # 0 = factual, 1 = creative
+LLM_MAX_TOKENS=2048        # Max response length
+
+# RAG Configuration
+CHUNK_SIZE=1000            # Characters per chunk
+CHUNK_OVERLAP=200          # Overlap between chunks
+TOP_K=5                    # Chunks to retrieve
+
+# Server
+DEBUG=False                # Set to True for development
+CORS_ORIGINS=*             # Allow all domains
+
+
+================================================================================
+SUMMARY
+================================================================================
+
+Your RAG app:
+
+1. LISTENS for HTTP requests (using FastAPI)
+2. UPLOADS documents → breaks into chunks → converts to vectors → stores
+3. SEARCHES the vector database when users ask questions
+4. RETRIEVES relevant chunks and feeds to LLM
+5. GENERATES answers with source citations
+6. RETURNS formatted response to user
+
+Each component is isolated and reusable:
+- config.py: Settings
+- main.py: Web server setup
+- routes/: API endpoints
+- core/: Business logic (RAG, retrieval, memory)
+- processing/: Document handling
+- vectorstore/: Database operations
+- utils/: Helper functions
+
+The app is designed to scale:
+- Middleware tracks performance
+- Lazy loading of components
+- Multi-tenant support (different namespaces/users)
+- Streaming responses for long answers
+
+================================================================================
