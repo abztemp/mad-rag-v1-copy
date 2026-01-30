@@ -229,7 +229,7 @@ STANDALONE QUERIES:"""
             logger.error(f"Error decomposing query: {e}")
             return [question]
 
-    def query(
+    async def query(
         self,
         question: str,
         session_id: Optional[str] = None,
@@ -275,8 +275,7 @@ STANDALONE QUERIES:"""
         # Step 2: Context-Aware Query Decomposition
         search_queries = [question]
         if include_history:
-            import asyncio
-            search_queries = asyncio.run(self._rewrite_query(question, session_id))
+            search_queries = await self._rewrite_query(question, session_id)
 
         # Add user message to memory
         self.memory.add_message(session_id, "user", question)

@@ -195,7 +195,15 @@ export default function App() {
           namespace: 'default'
         })
       });
+
+      if (!res.ok) {
+        throw new Error(`API Error: ${res.status}`);
+      }
+
       const data = await res.json();
+      if (!data.answer) {
+        throw new Error('No answer received from assistant');
+      }
 
       // Word-by-word streaming effect
       let currentText = '';

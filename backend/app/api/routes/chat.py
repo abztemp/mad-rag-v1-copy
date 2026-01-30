@@ -111,7 +111,7 @@ async def chat(request: ChatRequest) -> ChatResponse:
             filter_metadata = None
         
         # Query the RAG engine
-        response = app_state.rag_engine.query(
+        response = await app_state.rag_engine.query(
             question=request.message,
             session_id=request.session_id,
             top_k=request.top_k,
