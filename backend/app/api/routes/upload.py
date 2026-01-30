@@ -282,6 +282,14 @@ async def delete_document(
     app_state = get_app_state()
     app_state.set_namespace(namespace)
     
+    # Get document info first to find filename
+    all_chunks = app_state.vector_store.list_documents(limit=100)
+    filename_to_delete = None
+    for chunk in all_chunks:
+        if chunk["metadata"].get("document_id") == document_id:
+            filename_to_delete = chunk["metadata"].get("filename")
+            break
+
     # Delete by document_id metadata
     deleted_count = app_state.vector_store.delete_by_metadata({
         "document_id": document_id
@@ -289,6 +297,20 @@ async def delete_document(
     
     if deleted_count == 0:
         raise HTTPException(status_code=404, detail="Document not found")
+    
+    # Also delete the physical file if we found the name
+    if filename_to_delete:
+        settings = get_settings()
+        # Note: the filename in storage might have a uuid prefix
+        upload_dir = Path(settings.upload_path)
+        # Search for file that ends with this filename or matches uuid pattern
+        # Since we use unique_name = f"{uuid.uuid4().hex[:8]}_{file.filename}"
+        for p in upload_dir.glob(f"*_{filename_to_delete}"):
+            try:
+                os.remove(p)
+                logger.info(f"Deleted physical file: {p}")
+            except Exception as e:
+                logger.error(f"Failed to delete physical file {p}: {e}")
     
     # Refresh keyword index
     app_state.rag_engine.retriever.refresh_keyword_index()

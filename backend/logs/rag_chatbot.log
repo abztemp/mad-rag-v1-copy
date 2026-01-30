@@ -1833,3 +1833,26 @@ Please retry in 6.114986761s. [links {
 2026-01-31 00:44:45 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'Hello, how are you?...'
 2026-01-31 00:44:49 | INFO     | app.core.rag_engine:query:204 | Generated answer for query: 'Hello, how are you?...' (tokens: 699)
 2026-01-31 00:44:49 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=566ddfe6-d057-4496-b050-bac5d77725b9, tokens=699
+2026-01-31 00:59:49 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 00:59:50 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 00:59:50 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 00:59:50 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 00:59:50 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 00:59:51 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 00:59:51 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=289
+2026-01-31 00:59:51 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 00:59:51 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 00:59:51 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 00:59:51 | INFO     | app.core.rag_engine:__init__:98 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 00:59:51 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 00:59:51 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 00:59:51 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 01:01:48 | DEBUG    | app.core.memory:create_session:136 | Created session: 91896e33-8688-493b-825d-2da41e21448d for user: None
+2026-01-31 01:01:48 | DEBUG    | app.core.memory:create_session:136 | Created session: 32dc1752-0b01-4c83-bb54-a01a15a8aaa3 for user: None
+2026-01-31 01:01:49 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 01:01:49 | INFO     | app.core.retriever:_build_bm25_index:325 | Built BM25 index with 289 documents
+2026-01-31 01:01:58 | INFO     | app.core.retriever:_rerank:264 | Cross-encoder re-ranker initialized
+2026-01-31 01:01:58 | DEBUG    | app.core.retriever:_rerank:290 | Re-ranked 9 documents
+2026-01-31 01:01:58 | DEBUG    | app.core.retriever:retrieve:115 | Retrieved 3 documents for query: 'Summarize my recent research papers...'
+2026-01-31 01:01:59 | INFO     | app.core.rag_engine:query:204 | Generated answer for query: 'Summarize my recent research papers...' (tokens: 1060)
+2026-01-31 01:01:59 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=32dc1752-0b01-4c83-bb54-a01a15a8aaa3, tokens=1060
