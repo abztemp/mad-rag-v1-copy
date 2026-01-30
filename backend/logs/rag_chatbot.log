@@ -3137,3 +3137,164 @@ violations {
 2026-01-31 03:23:45 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
 2026-01-31 03:23:45 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
 2026-01-31 03:23:45 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 03:25:02 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 03:25:02 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 03:25:02 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 03:25:02 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 03:25:02 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 03:25:03 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=86
+2026-01-31 03:25:03 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 03:25:03 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 03:25:03 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 03:25:03 | INFO     | app.core.rag_engine:__init__:188 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 03:25:03 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 03:25:03 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 03:25:03 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 03:25:19 | DEBUG    | app.core.memory:create_session:136 | Created session: 0f855bcf-41d4-4745-9cc4-a2816a9f3fc2 for user: None
+2026-01-31 03:25:21 | ERROR    | app.api.routes.chat:chat:135 | Chat error: asyncio.run() cannot be called from a running event loop
+2026-01-31 03:25:29 | DEBUG    | app.core.memory:create_session:136 | Created session: 062cd342-4033-425b-8972-02916a0f5424 for user: None
+2026-01-31 03:26:05 | DEBUG    | app.core.memory:create_session:136 | Created session: cbee90bb-dd8e-46c2-b838-2e5fce625409 for user: None
+2026-01-31 03:27:19 | ERROR    | app.api.routes.chat:chat:135 | Chat error: asyncio.run() cannot be called from a running event loop
+2026-01-31 03:27:46 | DEBUG    | app.core.memory:create_session:136 | Created session: default for user: None
+2026-01-31 03:27:46 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=default, tokens=0
+2026-01-31 03:27:50 | ERROR    | app.api.routes.chat:chat:135 | Chat error: asyncio.run() cannot be called from a running event loop
+2026-01-31 03:28:11 | DEBUG    | app.core.memory:create_session:136 | Created session: 4aea8ea7-1c07-4f05-b479-413ac2ed724d for user: None
+2026-01-31 03:28:21 | ERROR    | app.api.routes.chat:chat:135 | Chat error: asyncio.run() cannot be called from a running event loop
+2026-01-31 03:29:49 | DEBUG    | app.core.memory:create_session:136 | Created session: 1284d48c-8523-42f8-b79e-04ba2b273a4c for user: None
+2026-01-31 03:29:53 | ERROR    | app.api.routes.chat:chat:135 | Chat error: asyncio.run() cannot be called from a running event loop
+2026-01-31 03:30:21 | DEBUG    | app.core.memory:create_session:136 | Created session: 510ba0d4-c87d-49f7-98f1-0e6b73deca80 for user: None
+2026-01-31 03:30:22 | ERROR    | app.api.routes.chat:chat:135 | Chat error: asyncio.run() cannot be called from a running event loop
+2026-01-31 03:32:15 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 03:32:16 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 03:32:16 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 03:32:16 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 03:32:16 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 03:32:17 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 03:32:18 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=86
+2026-01-31 03:32:18 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 03:32:18 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 03:32:18 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 03:32:18 | INFO     | app.core.rag_engine:__init__:188 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 03:32:18 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 03:32:18 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 03:32:18 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 03:32:18 | ERROR    | app.api.routes.chat:chat:135 | Chat error: 'coroutine' object has no attribute 'session_id'
+2026-01-31 03:32:22 | INFO     | app.main:lifespan:44 | Shutting down RAG Chatbot API...
+2026-01-31 03:32:23 | INFO     | app.utils.logger:setup_logging:53 | Logging configured successfully
+2026-01-31 03:32:23 | INFO     | app.main:lifespan:31 | Starting RAG Chatbot API...
+2026-01-31 03:32:23 | INFO     | app.api.dependencies:initialize:42 | Initializing app state with namespace: default
+2026-01-31 03:32:23 | WARNING  | app.vectorstore.embeddings:_init_proxy_client:96 | Proxy client not available, falling back to direct client: No module named 'proxy_client'
+2026-01-31 03:32:23 | INFO     | app.vectorstore.embeddings:__init__:78 | Embedding generator initialized: provider=gemini, model=text-embedding-004, keys=1
+2026-01-31 03:32:24 | INFO     | app.vectorstore.store:__init__:71 | Vector store initialized: namespace='default', documents=86
+2026-01-31 03:32:24 | INFO     | app.core.memory:__init__:97 | Conversation memory initialized: max_history=10, timeout=30min
+2026-01-31 03:32:24 | INFO     | app.core.retriever:__init__:66 | Hybrid retriever initialized: semantic_weight=0.7, keyword_weight=0.3, reranking=True
+2026-01-31 03:32:24 | INFO     | app.core.cache:__init__:114 | Using in-memory cache (no Redis)
+2026-01-31 03:32:24 | INFO     | app.core.rag_engine:__init__:188 | RAG engine initialized: provider=groq, namespace=default
+2026-01-31 03:32:24 | INFO     | app.api.dependencies:initialize:46 | App state initialized successfully
+2026-01-31 03:32:24 | INFO     | app.main:lifespan:38 | RAG Chatbot API started successfully
+2026-01-31 03:32:24 | INFO     | app.main:lifespan:39 | API docs available at: http://localhost:8000/docs
+2026-01-31 03:32:46 | DEBUG    | app.core.memory:create_session:136 | Created session: 9bcf3172-08bb-48b5-83ef-2ca517d4af68 for user: None
+2026-01-31 03:32:48 | INFO     | app.core.rag_engine:_rewrite_query:226 | Decomposed queries: ['What are the key findings from a PDF summary', 'How to summarize uploaded PDF files', 'PDF file analysis and key findings extraction']
+2026-01-31 03:32:49 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:32:49 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 86 documents
+2026-01-31 03:32:59 | INFO     | app.core.retriever:_rerank:280 | Cross-encoder re-ranker initialized
+2026-01-31 03:32:59 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:32:59 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:32:59 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What are the key findings from a PDF summary...'
+2026-01-31 03:32:59 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:32:59 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:32:59 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:32:59 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'How to summarize uploaded PDF files...'
+2026-01-31 03:32:59 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:32:59 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:32:59 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:32:59 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'PDF file analysis and key findings extraction...'
+2026-01-31 03:33:00 | INFO     | app.core.rag_engine:query:350 | Generated answer for query: 'Summarize the key findings from my uploaded PDFs...' (tokens: 756)
+2026-01-31 03:33:00 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=9bcf3172-08bb-48b5-83ef-2ca517d4af68, tokens=756
+2026-01-31 03:33:31 | DEBUG    | app.core.memory:create_session:136 | Created session: 980fda46-2deb-4e73-a8ca-cf8183d91d34 for user: None
+2026-01-31 03:33:42 | INFO     | app.vectorstore.store:delete_by_metadata:262 | Deleted 86 documents matching filter: {'document_id': '16686b1c4ff0'}
+2026-01-31 03:33:42 | INFO     | app.api.routes.upload:delete_document:296 | Deleted document 16686b1c4ff0: 86 chunks removed
+2026-01-31 03:33:46 | INFO     | app.api.routes.upload:upload_document:135 | Saved uploaded file: data/uploads/1ec3b654_L-G-0000003652-0002333748.pdf
+2026-01-31 03:33:46 | WARNING  | app.processing.ocr:__init__:39 | Tesseract not available: tesseract is not installed or it's not in your PATH. See README file for more information.. OCR will be disabled.
+2026-01-31 03:33:46 | WARNING  | app.processing.vision:__init__:55 | No API key provided. Vision processing will be disabled.
+2026-01-31 03:33:46 | INFO     | app.processing.loader:load:101 | Loading document: 1ec3b654_L-G-0000003652-0002333748.pdf (format: .pdf)
+2026-01-31 03:33:47 | INFO     | app.processing.loader:load:105 | Loaded 29 document(s) from 1ec3b654_L-G-0000003652-0002333748.pdf
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:__init__:66 | Chunker initialized: size=1000, overlap=200
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 19
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 496
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 142
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 732
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1377
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 960
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1896
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2948
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 665
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1972
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3005
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 2 chunks from text of length 1201
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 1 chunks from text of length 889
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 1906
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2513
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2077
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2958
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3031
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2751
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3015
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2644
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 3027
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2978
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2941
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2849
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2910
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2693
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 4 chunks from text of length 2962
+2026-01-31 03:33:47 | DEBUG    | app.processing.chunker:chunk_text:99 | Created 3 chunks from text of length 2560
+2026-01-31 03:33:47 | INFO     | app.processing.chunker:chunk_documents:125 | Created 86 total chunks from 29 documents
+2026-01-31 03:34:06 | DEBUG    | app.vectorstore.store:add_chunks:125 | Added batch 1: 86 chunks
+2026-01-31 03:34:06 | INFO     | app.vectorstore.store:add_chunks:127 | Added 86 chunks to collection 'default'
+2026-01-31 03:34:06 | INFO     | app.core.retriever:_build_bm25_index:341 | Built BM25 index with 86 documents
+2026-01-31 03:34:06 | INFO     | app.api.routes.upload:upload_document:170 | Indexed document: L-G-0000003652-0002333748.pdf (86 chunks, 19928ms)
+2026-01-31 03:34:47 | INFO     | app.core.rag_engine:_rewrite_query:226 | Decomposed queries: ['Summarize the key findings from uploaded PDFs', 'Summarize the key findings from the welfare of dogs PDF']
+2026-01-31 03:34:47 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:34:47 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:34:47 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:34:47 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'Summarize the key findings from uploaded PDFs...'
+2026-01-31 03:34:48 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:34:48 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:34:48 | INFO     | app.core.retriever:retrieve:126 | Filtered out 1 low-relevance documents (threshold=0.5)
+2026-01-31 03:34:48 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'Summarize the key findings from the welfare of dog...'
+2026-01-31 03:34:49 | INFO     | app.core.rag_engine:query:350 | Generated answer for query: 'Summarize the key findings from my uploaded PDFs
+
+...' (tokens: 1811)
+2026-01-31 03:34:49 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=9bcf3172-08bb-48b5-83ef-2ca517d4af68, tokens=1811
+2026-01-31 03:35:12 | INFO     | app.core.rag_engine:_rewrite_query:226 | Decomposed queries: ['How to verify document information', 'What are proper citation methods', 'How to fact check documents']
+2026-01-31 03:35:12 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:35:12 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:35:12 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:35:12 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'How to verify document information...'
+2026-01-31 03:35:12 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:35:12 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:35:12 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:35:12 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'What are proper citation methods...'
+2026-01-31 03:35:13 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:35:13 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:35:13 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:35:13 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'How to fact check documents...'
+2026-01-31 03:35:13 | INFO     | app.core.rag_engine:query:350 | Generated answer for query: 'Verify the information in my documents and provide...' (tokens: 742)
+2026-01-31 03:35:13 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=980fda46-2deb-4e73-a8ca-cf8183d91d34, tokens=742
+2026-01-31 03:35:38 | INFO     | app.core.rag_engine:_rewrite_query:226 | Decomposed queries: ['dog welfare pdf', 'document verification process', 'citing sources in pdf documents']
+2026-01-31 03:35:38 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:35:38 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:35:38 | INFO     | app.core.retriever:retrieve:126 | Filtered out 3 low-relevance documents (threshold=0.5)
+2026-01-31 03:35:38 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 3 documents for query: 'dog welfare pdf...'
+2026-01-31 03:35:38 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:35:38 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:35:38 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:35:38 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'document verification process...'
+2026-01-31 03:35:39 | DEBUG    | app.vectorstore.store:search:192 | Search returned 9 results
+2026-01-31 03:35:39 | DEBUG    | app.core.retriever:_rerank:306 | Re-ranked 9 documents
+2026-01-31 03:35:39 | INFO     | app.core.retriever:retrieve:126 | Filtered out 9 low-relevance documents (threshold=0.5)
+2026-01-31 03:35:39 | DEBUG    | app.core.retriever:retrieve:131 | Retrieved 0 documents for query: 'citing sources in pdf documents...'
+2026-01-31 03:35:40 | INFO     | app.core.rag_engine:query:350 | Generated answer for query: 'Verify the information in my documents and provide...' (tokens: 1340)
+2026-01-31 03:35:40 | INFO     | app.api.routes.chat:chat:122 | Chat response generated: session=980fda46-2deb-4e73-a8ca-cf8183d91d34, tokens=1340
+2026-01-31 03:36:08 | DEBUG    | app.core.memory:create_session:136 | Created session: dcdd00a3-8d1a-4dee-b026-85f16a715736 for user: None
