@@ -16,7 +16,11 @@ import {
   Edit2,
   UploadCloud,
   ShieldCheck,
-  BarChart3
+  BarChart3,
+  LogIn,
+  UserPlus,
+  LogOut,
+  User
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -101,26 +105,92 @@ export default function App() {
   const [isThemeTransitioning, setIsThemeTransitioning] = useState(false);
   const [rippleOrigin, setRippleOrigin] = useState({ x: 0, y: 0 });
 
+  // Auth State
+  const [isAuthenticated, setIsAuthenticated] = useState(!!localStorage.getItem('token'));
+  const [authMode, setAuthMode] = useState('login'); // 'login' or 'register'
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authMessage, setAuthMessage] = useState('');
+  const [isAuthLoading, setIsAuthLoading] = useState(false);
+
   const messagesEndRef = useRef(null);
   const scrollToBottom = () => messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
 
   useEffect(() => { scrollToBottom(); }, [messages, isTyping]);
 
   // --- API Handlers ---
+  const getHeaders = () => ({
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${localStorage.getItem('token')}`
+  });
+
+  const handleAuth = async (e) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthMessage('');
+    setIsAuthLoading(true);
+
+    const endpoint = authMode === 'login' ? '/api/v1/auth/login' : '/api/v1/auth/register';
+
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        if (authMode === 'login') {
+          localStorage.setItem('token', data.access_token);
+          setIsAuthenticated(true);
+        } else {
+          setAuthMode('login');
+          setAuthMessage('Registration successful! You can now sign in.');
+          setPassword('');
+        }
+      } else {
+        setAuthError(data.detail || 'Authentication failed');
+      }
+    } catch (err) {
+      setAuthError('Server communication error');
+    } finally {
+      setIsAuthLoading(false);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    setIsAuthenticated(false);
+    setSessions([]);
+    setDocuments([]);
+    setMessages([]);
+    setCurrentSessionId(null);
+  };
+
   const fetchSessions = async () => {
-    const res = await fetch('/api/v1/chat/sessions');
+    if (!isAuthenticated) return;
+    const res = await fetch('/api/v1/chat/sessions', { headers: getHeaders() });
+    if (res.status === 401) return handleLogout();
     const data = await res.json();
     setSessions(data);
   };
 
   const fetchDocuments = async () => {
-    const res = await fetch('/api/v1/upload/documents');
+    if (!isAuthenticated) return;
+    const res = await fetch('/api/v1/upload/documents', { headers: getHeaders() });
+    if (res.status === 401) return handleLogout();
     const data = await res.json();
     setDocuments(data.documents || []);
   };
 
   const createNewChat = async () => {
-    const res = await fetch('/api/v1/chat/session', { method: 'POST' });
+    const res = await fetch('/api/v1/chat/session', {
+      method: 'POST',
+      headers: getHeaders()
+    });
+    if (res.status === 401) return handleLogout();
     const data = await res.json();
     setCurrentSessionId(data.session_id);
     setMessages([]);
@@ -130,13 +200,18 @@ export default function App() {
   const switchSession = async (sessionId) => {
     if (sessionId === currentSessionId) return;
     setCurrentSessionId(sessionId);
-    const res = await fetch(`/api/v1/chat/history/${sessionId}`);
+    const res = await fetch(`/api/v1/chat/history/${sessionId}`, { headers: getHeaders() });
+    if (res.status === 401) return handleLogout();
     const data = await res.json();
     setMessages(data.messages || []);
   };
 
   const deleteSession = async (sessionId) => {
-    await fetch(`/api/v1/chat/session/${sessionId}`, { method: 'DELETE' });
+    const res = await fetch(`/api/v1/chat/session/${sessionId}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (res.status === 401) return handleLogout();
     fetchSessions();
     if (currentSessionId === sessionId) {
       setCurrentSessionId(null);
@@ -154,7 +229,7 @@ export default function App() {
     // For now, let's simulate or use the session update if available.
     await fetch(`/api/v1/chat/session/${sessionId}`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: getHeaders(),
       body: JSON.stringify({ title: editName })
     });
     setEditingSessionId(null);
@@ -168,7 +243,11 @@ export default function App() {
 
     let activeSessionId = currentSessionId;
     if (!activeSessionId) {
-      const res = await fetch('/api/v1/chat/session', { method: 'POST' });
+      const res = await fetch('/api/v1/chat/session', {
+        method: 'POST',
+        headers: getHeaders()
+      });
+      if (res.status === 401) return handleLogout();
       const data = await res.json();
       activeSessionId = data.session_id;
       setCurrentSessionId(activeSessionId);
@@ -188,7 +267,7 @@ export default function App() {
     try {
       const res = await fetch('/api/v1/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: getHeaders(),
         body: JSON.stringify({
           message: input,
           session_id: activeSessionId,
@@ -246,7 +325,11 @@ export default function App() {
   };
 
   const removeDocument = async (docId) => {
-    await fetch(`/api/v1/upload/documents/${docId}`, { method: 'DELETE' });
+    const res = await fetch(`/api/v1/upload/documents/${docId}`, {
+      method: 'DELETE',
+      headers: getHeaders()
+    });
+    if (res.status === 401) return handleLogout();
     fetchDocuments();
   };
 
@@ -262,6 +345,7 @@ export default function App() {
     try {
       const response = await fetch('/api/v1/upload', {
         method: 'POST',
+        headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` },
         body: formData
       });
 
@@ -279,7 +363,12 @@ export default function App() {
     }
   };
 
-  useEffect(() => { fetchSessions(); fetchDocuments(); }, []);
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchSessions();
+      fetchDocuments();
+    }
+  }, [isAuthenticated]);
 
   // Filtered Sessions
   const filteredSessions = sessions.filter(s =>
@@ -319,6 +408,12 @@ export default function App() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        <div className="icon-sidebar-footer" style={{ marginTop: 'auto', padding: '20px 0', display: 'flex', flexDirection: 'column', gap: '20px', alignItems: 'center' }}>
+          <button className="nav-icon-link" onClick={handleLogout} title="Logout">
+            <LogOut size={20} color="#8e97a4" />
+          </button>
+        </div>
       </aside>
 
       {/* 2. HISTORY SIDEBAR */}
@@ -570,6 +665,110 @@ export default function App() {
           <ChevronLeft size={16} />
         </div>
       )}
+
+      {/* --- AUTH MODAL --- */}
+      <AnimatePresence>
+        {!isAuthenticated && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="auth-overlay"
+          >
+            <motion.div
+              initial={{ scale: 0.9, y: 20 }}
+              animate={{ scale: 1, y: 0 }}
+              className="nex-panel auth-card"
+            >
+              <div className="auth-header">
+                {authMode === 'register' && (
+                  <button
+                    className="auth-back-btn"
+                    onClick={() => { setAuthMode('login'); setAuthError(''); setAuthMessage(''); }}
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                )}
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
+                  <FluidSphere size="large" />
+                </div>
+                <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>Welcome to Maddy</h2>
+                <p style={{ color: '#9ca3af', fontSize: '14px' }}>
+                  {authMode === 'login' ? 'Unlocking your knowledge universe.' : 'Start your analytical journey.'}
+                </p>
+              </div>
+
+              <form onSubmit={handleAuth} className="auth-form">
+                <div className="input-group">
+                  <label>Username</label>
+                  <div className="auth-input-wrapper">
+                    <User size={18} className="input-icon" />
+                    <input
+                      type="text"
+                      placeholder="Enter your username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="input-group">
+                  <label>Password</label>
+                  <div className="auth-input-wrapper">
+                    <Zap size={18} className="input-icon" />
+                    <input
+                      type="password"
+                      placeholder="••••••••"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+
+                {authMessage && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="auth-success"
+                  >
+                    {authMessage}
+                  </motion.div>
+                )}
+
+                {authError && (
+                  <motion.div
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="auth-error"
+                  >
+                    {authError}
+                  </motion.div>
+                )}
+
+                <button type="submit" className="auth-submit" disabled={isAuthLoading}>
+                  {isAuthLoading ? <Loader2 className="animate-spin" /> : (authMode === 'login' ? <LogIn size={18} /> : <UserPlus size={18} />)}
+                  <span>{authMode === 'login' ? 'Sign In' : 'Create Account'}</span>
+                </button>
+              </form>
+
+              <div className="auth-footer">
+                <button
+                  className="ghost-btn"
+                  onClick={() => {
+                    setAuthMode(authMode === 'login' ? 'register' : 'login');
+                    setAuthError('');
+                    setAuthMessage('');
+                  }}
+                >
+                  {authMode === 'login' ? "Don't have an account? Sign up" : "Already have an account? Sign In"}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </div>
   );

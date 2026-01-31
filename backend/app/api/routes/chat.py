@@ -5,12 +5,13 @@ Handles chat queries with RAG and streaming responses.
 
 from typing import Optional, List, Dict, Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sse_starlette.sse import EventSourceResponse
 
-from app.api.dependencies import get_app_state
+from app.api.dependencies import get_app_state, get_current_user
+from app.models.user import User
 from app.utils.logger import logger
 
 
@@ -90,19 +91,18 @@ class ConversationHistory(BaseModel):
 # ======================
 
 @router.post("", response_model=ChatResponse)
-async def chat(request: ChatRequest) -> ChatResponse:
+async def chat(
+    request: ChatRequest,
+    current_user: User = Depends(get_current_user)
+) -> ChatResponse:
     """
     Send a message and get a response from the RAG chatbot.
     
-    The chatbot will:
-    1. Retrieve relevant documents from the knowledge base
-    2. Generate an answer based on the retrieved context
-    3. Include source citations in the response
-    
-    If session_id is provided, conversation history is maintained.
+    ISOLATION: Queries only the current user's documents.
     """
     app_state = get_app_state()
-    app_state.set_namespace(request.namespace)
+    namespace = current_user.username
+    app_state.set_namespace(namespace)
     
     try:
         # Sanitize filter_metadata - convert empty dict to None
@@ -137,15 +137,16 @@ async def chat(request: ChatRequest) -> ChatResponse:
 
 
 @router.post("/stream")
-async def chat_stream(request: ChatRequest):
+async def chat_stream(
+    request: ChatRequest,
+    current_user: User = Depends(get_current_user)
+):
     """
     Send a message and get a streaming response from the RAG chatbot.
-    
-    Uses Server-Sent Events (SSE) for real-time streaming.
-    The response streams as it's generated for lower perceived latency.
     """
     app_state = get_app_state()
-    app_state.set_namespace(request.namespace)
+    namespace = current_user.username
+    app_state.set_namespace(namespace)
     
     async def generate():
         """Async generator for SSE events."""
@@ -193,13 +194,16 @@ async def chat_stream(request: ChatRequest):
 
 
 @router.get("/history/{session_id}", response_model=ConversationHistory)
-async def get_conversation_history(session_id: str) -> ConversationHistory:
+async def get_conversation_history(
+    session_id: str,
+    current_user: User = Depends(get_current_user)
+) -> ConversationHistory:
     """
     Get the conversation history for a session.
-    
-    - **session_id**: The session ID to retrieve history for
     """
     app_state = get_app_state()
+    # Note: Sessions are currently global in memory but could be scoped
+    # For now, we'll just validate the user
     
     session = app_state.memory.get_session(session_id)
     if session is None:
@@ -207,6 +211,10 @@ async def get_conversation_history(session_id: str) -> ConversationHistory:
             status_code=404,
             detail="Session not found or has expired"
         )
+    
+    # ISOLATION: Ensure user owns this session
+    if session.user_id != current_user.username:
+        raise HTTPException(status_code=403, detail="Forbidden: You do not own this session")
     
     history = session.get_history()
     
@@ -218,21 +226,24 @@ async def get_conversation_history(session_id: str) -> ConversationHistory:
 
 
 @router.delete("/history/{session_id}")
-async def clear_conversation_history(session_id: str) -> dict:
+async def clear_conversation_history(
+    session_id: str,
+    current_user: User = Depends(get_current_user)
+) -> dict:
     """
     Clear the conversation history for a session.
-    
-    - **session_id**: The session ID to clear
     """
     app_state = get_app_state()
     
-    success = app_state.rag_engine.clear_session(session_id)
+    session = app_state.memory.get_session(session_id)
+    if not session:
+        raise HTTPException(status_code=404, detail="Session not found")
+        
+    # ISOLATION: Ensure user owns this session
+    if session.user_id != current_user.username:
+        raise HTTPException(status_code=403, detail="Forbidden: You do not own this session")
     
-    if not success:
-        raise HTTPException(
-            status_code=404,
-            detail="Session not found"
-        )
+    success = app_state.rag_engine.clear_session(session_id)
     
     return {
         "message": "Conversation history cleared",
@@ -241,15 +252,19 @@ async def clear_conversation_history(session_id: str) -> dict:
 
 
 @router.get("/sessions", response_model=List[SessionSummary])
-async def list_sessions() -> List[SessionSummary]:
+async def list_sessions(
+    current_user: User = Depends(get_current_user)
+) -> List[SessionSummary]:
     """
     Get all active conversation sessions.
-    
-    SIMPLE EXPLANATION:
-    This lists all your current chat threads so you can switch between them!
     """
     app_state = get_app_state()
-    sessions = app_state.memory._sessions.values()
+    
+    # ISOLATION: Get only sessions belonging to this user
+    sessions = [
+        s for s in app_state.memory._sessions.values()
+        if s.user_id == current_user.username
+    ]
     
     results = []
     for s in sessions:
@@ -279,18 +294,18 @@ async def list_sessions() -> List[SessionSummary]:
 
 
 @router.post("/session")
-async def create_session(namespace: Optional[str] = "default") -> dict:
+async def create_session(
+    current_user: User = Depends(get_current_user)
+) -> dict:
     """
     Create a new conversation session.
-    
-    Returns a new session ID that can be used for subsequent chat requests.
-    
-    - **namespace**: Optional namespace for the session
     """
     app_state = get_app_state()
+    namespace = current_user.username
     app_state.set_namespace(namespace)
     
     session_id = app_state.memory.create_session(
+        user_id=namespace,
         metadata={"namespace": namespace}
     )
     
@@ -301,8 +316,15 @@ async def create_session(namespace: Optional[str] = "default") -> dict:
     }
 
 
+class RenameRequest(BaseModel):
+    title: str
+
 @router.patch("/session/{session_id}")
-async def rename_session(session_id: str, title: str) -> dict:
+async def rename_session(
+    session_id: str, 
+    request: RenameRequest,
+    current_user: User = Depends(get_current_user)
+) -> dict:
     """
     Rename a conversation session persistently.
     """
@@ -310,19 +332,32 @@ async def rename_session(session_id: str, title: str) -> dict:
     session = app_state.memory.get_session(session_id)
     if not session:
         raise HTTPException(status_code=404, detail="Session not found")
+        
+    # ISOLATION: Ensure user owns this session
+    if session.user_id != current_user.username:
+        raise HTTPException(status_code=403, detail="Forbidden: You do not own this session")
     
-    session.metadata["title"] = title
-    return {"status": "success", "session_id": session_id, "title": title}
+    session.metadata["title"] = request.title
+    return {"status": "success", "session_id": session_id, "title": request.title}
 
 
 @router.delete("/session/{session_id}")
-async def delete_session(session_id: str) -> dict:
+async def delete_session(
+    session_id: str,
+    current_user: User = Depends(get_current_user)
+) -> dict:
     """
     Permanently delete a conversation session.
     """
     app_state = get_app_state()
-    success = app_state.memory.delete_session(session_id)
-    if not success:
+    session = app_state.memory.get_session(session_id)
+    if not session:
         raise HTTPException(status_code=404, detail="Session not found")
+        
+    # ISOLATION: Ensure user owns this session
+    if session.user_id != current_user.username:
+        raise HTTPException(status_code=403, detail="Forbidden: You do not own this session")
+        
+    success = app_state.memory.delete_session(session_id)
     
     return {"status": "success", "message": "Session deleted", "session_id": session_id}

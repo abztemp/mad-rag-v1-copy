@@ -13,10 +13,11 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
 from app.api.dependencies import init_app_state
-from app.api.routes import upload, chat, health, metrics, widget
+from app.api.routes import upload, chat, health, metrics, widget, auth
 from app.api.middleware import MetricsMiddleware
 from app.core.metrics import get_metrics_collector
 from app.utils.logger import setup_logging, logger
+from app.models.user import init_db
 
 
 @asynccontextmanager
@@ -29,6 +30,10 @@ async def lifespan(app: FastAPI) -> AsyncGenerator:
     # Startup
     setup_logging()
     logger.info("Starting RAG Chatbot API...")
+    
+    # Initialize database
+    init_db()
+    logger.info("User database initialized")
     
     settings = get_settings()
     
@@ -107,6 +112,7 @@ API_V1_PREFIX = "/api/v1"
 
 app.include_router(upload.router, prefix=API_V1_PREFIX)
 app.include_router(chat.router, prefix=API_V1_PREFIX)
+app.include_router(auth.router, prefix=API_V1_PREFIX)  # Auth routes
 app.include_router(health.router, prefix=API_V1_PREFIX)
 app.include_router(widget.router, prefix=API_V1_PREFIX)  # Widget routes
 

@@ -127,6 +127,13 @@ class Settings(BaseSettings):
     cache_enabled: bool = True
     
     # ======================
+    # Authentication Configuration
+    # ======================
+    auth_secret_key: str = "supersecretkeyforlocaltesting_changeinprod"
+    auth_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 1440  # 24 hours
+    
+    # ======================
     # Widget Configuration
     # ======================
     widget_secret_key: str = ""

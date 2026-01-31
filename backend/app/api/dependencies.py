@@ -3,12 +3,16 @@ API dependencies for dependency injection.
 Provides shared instances of RAG components.
 """
 
-from functools import lru_cache
 from typing import Optional
+from fastapi import Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
+from jose import JWTError, jwt
+from sqlalchemy.orm import Session
 
 from app.config import get_settings, Settings
 from app.core.rag_engine import RAGEngine
 from app.core.memory import ConversationMemory
+from app.models.user import User, get_db
 from app.vectorstore.store import VectorStore
 from app.vectorstore.embeddings import EmbeddingGenerator
 from app.processing.loader import DocumentLoader
@@ -139,6 +143,36 @@ def get_app_state() -> AppState:
     if _app_state is None:
         _app_state = AppState()
     return _app_state
+
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/v1/auth/login")
+
+def get_current_user(
+    token: str = Depends(oauth2_scheme), 
+    db: Session = Depends(get_db)
+) -> User:
+    """Validate token and return current user."""
+    settings = get_settings()
+    credentials_exception = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Could not validate credentials",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+    try:
+        payload = jwt.decode(
+            token, settings.auth_secret_key, algorithms=[settings.auth_algorithm]
+        )
+        username: str = payload.get("sub")
+        if username is None:
+            raise credentials_exception
+    except JWTError:
+        raise credentials_exception
+        
+    user = db.query(User).filter(User.username == username).first()
+    if user is None:
+        raise credentials_exception
+        
+    return user
 
 
 def init_app_state(namespace: str = "default") -> AppState:

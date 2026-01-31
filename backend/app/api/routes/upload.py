@@ -10,11 +10,12 @@ from typing import List, Optional
 from datetime import datetime
 import uuid
 
-from fastapi import APIRouter, UploadFile, File, Form, HTTPException, BackgroundTasks
+from fastapi import APIRouter, UploadFile, File, Form, HTTPException, BackgroundTasks, Depends
 from pydantic import BaseModel
 
 from app.config import get_settings
-from app.api.dependencies import get_app_state
+from app.api.dependencies import get_app_state, get_current_user
+from app.models.user import User
 from app.utils.logger import logger
 
 
@@ -102,17 +103,13 @@ def validate_file(file: UploadFile) -> None:
 @router.post("", response_model=UploadResponse)
 async def upload_document(
     file: UploadFile = File(...),
-    namespace: Optional[str] = Form(default="default"),
+    current_user: User = Depends(get_current_user),
     metadata: Optional[str] = Form(default=None)
 ) -> UploadResponse:
     """
     Upload and index a single document.
     
-    Supports: PDF, DOCX, PPTX, XLSX, TXT, MD, CSV, and images.
-    
-    - **file**: The document file to upload
-    - **namespace**: Optional namespace for multi-tenancy (default: "default")
-    - **metadata**: Optional JSON string with additional metadata
+    ISOLATION: Documents are only accessible to the authenticated user.
     """
     import time
     import json
@@ -125,8 +122,9 @@ async def upload_document(
     app_state = get_app_state()
     settings = get_settings()
     
-    # Ensure upload directory exists
-    upload_dir = Path(settings.upload_path)
+    # Ensure user-specific upload directory exists
+    namespace = current_user.username
+    upload_dir = Path(settings.upload_path) / namespace
     upload_dir.mkdir(parents=True, exist_ok=True)
     
     try:
@@ -188,13 +186,10 @@ async def upload_document(
 @router.post("/batch", response_model=BatchUploadResponse)
 async def upload_batch(
     files: List[UploadFile] = File(...),
-    namespace: Optional[str] = Form(default="default")
+    current_user: User = Depends(get_current_user)
 ) -> BatchUploadResponse:
     """
     Upload and index multiple documents at once.
-    
-    - **files**: List of document files to upload
-    - **namespace**: Optional namespace for multi-tenancy
     """
     results = []
     errors = []
@@ -203,7 +198,7 @@ async def upload_batch(
         try:
             result = await upload_document(
                 file=file,
-                namespace=namespace
+                current_user=current_user
             )
             results.append(result)
         except HTTPException as e:
@@ -229,18 +224,15 @@ async def upload_batch(
 
 @router.get("/documents", response_model=DocumentListResponse)
 async def list_documents(
-    namespace: Optional[str] = "default",
+    current_user: User = Depends(get_current_user),
     limit: int = 100,
     offset: int = 0
 ) -> DocumentListResponse:
     """
-    List all indexed documents.
-    
-    - **namespace**: Filter by namespace
-    - **limit**: Maximum documents to return
-    - **offset**: Pagination offset
+    List all documents for the current user.
     """
     app_state = get_app_state()
+    namespace = current_user.username
     app_state.set_namespace(namespace)
     
     # Get all documents grouped by document_id
@@ -271,15 +263,13 @@ async def list_documents(
 @router.delete("/documents/{document_id}")
 async def delete_document(
     document_id: str,
-    namespace: Optional[str] = "default"
+    current_user: User = Depends(get_current_user)
 ) -> dict:
     """
-    Delete a document and all its chunks.
-    
-    - **document_id**: The document ID to delete
-    - **namespace**: The namespace containing the document
+    Delete a document for the current user.
     """
     app_state = get_app_state()
+    namespace = current_user.username
     app_state.set_namespace(namespace)
     
     # Delete by document_id metadata
